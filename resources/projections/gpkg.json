@@ -205,6 +205,10 @@
           "column": "attributes__b3_volume_lod22",
           "type": "REAL"
         },
+        "b3_woningtypering": {
+          "column": "attributes__b3_woningtypering",
+          "type": "TEXT"
+        },
         "begingeldigheid": {
           "column": "attributes__begingeldigheid",
           "type": "TEXT"

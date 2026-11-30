@@ -141,6 +141,9 @@
         "b3_volume_lod22": {
           "type": "number"
         },
+        "b3_woningtypering": {
+          "type": "string"
+        },
         "begingeldigheid": {
           "type": "string"
         },
