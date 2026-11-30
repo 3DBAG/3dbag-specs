@@ -210,6 +210,11 @@
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
         },
+        "b3_woningtypering": {
+          "componentType": "STRING",
+          "shape": "scalar",
+          "nullEncoding": "empty-string"
+        },
         "identificatie": {
           "componentType": "STRING",
           "shape": "scalar",
@@ -436,6 +441,11 @@
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
         },
+        "b3_woningtypering": {
+          "componentType": "STRING",
+          "shape": "scalar",
+          "nullEncoding": "empty-string"
+        },
         "identificatie": {
           "componentType": "STRING",
           "shape": "scalar",
@@ -661,6 +671,11 @@
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
+        },
+        "b3_woningtypering": {
+          "componentType": "STRING",
+          "shape": "scalar",
+          "nullEncoding": "empty-string"
         },
         "identificatie": {
           "componentType": "STRING",

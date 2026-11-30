@@ -993,6 +993,46 @@
     },
     "nullable": true
   },
+  "b3_woningtypering": {
+    "description": {
+      "nl": "Woningtype van het pand, bepaald op basis van het aantal BAG-verblijfsobjecten met woonfunctie en de ligging van het pand ten opzichte van andere panden. De waarde is null als er geen woningtype is toegekend.",
+      "en": "Dwelling type of the building, derived from the number of BAG units with residential use and the spatial relationship to other buildings. The value is null when no dwelling type is assigned."
+    },
+    "semanticType": "category",
+    "source": "bag_building_type",
+    "type": "string",
+    "scale": {
+      "nl": "nominaal",
+      "en": "nominal"
+    },
+    "values": {
+      "appartement": {
+        "nl": "Pand met meerdere verblijfsobjecten met woonfunctie.",
+        "en": "Building with multiple units with residential use."
+      },
+      "hoekwoning": {
+        "nl": "Rijwoning waarvan de pandgeometrie precies één ander pand raakt of overlapt.",
+        "en": "End-terrace dwelling whose building footprint touches or overlaps exactly one other building."
+      },
+      "rijwoning": {
+        "nl": "Woning in een cluster van meer dan twee panden waarvan de pandgeometrie geen ander pand raakt of overlapt.",
+        "en": "Terraced dwelling in a cluster of more than two buildings whose footprint touches or overlaps no other building."
+      },
+      "tussenwoning/geschakeld": {
+        "nl": "Rijwoning waarvan de pandgeometrie twee of meer andere panden raakt of overlapt.",
+        "en": "Mid-terrace or linked dwelling whose building footprint touches or overlaps two or more other buildings."
+      },
+      "twee-onder-een-kap": {
+        "nl": "Woning in een cluster van twee panden.",
+        "en": "Semi-detached dwelling in a cluster of two buildings."
+      },
+      "vrijstaande woning": {
+        "nl": "Woning in een cluster van één pand.",
+        "en": "Detached dwelling in a cluster of one building."
+      }
+    },
+    "nullable": true
+  },
   "begingeldigheid": {
     "description": {
       "nl": "De datum waarop een versie van een BAG-object geldig is in de werkelijkheid conform de ingangsdatum in het brondocument. Dit tijdstip wordt vastgelegd in de beginGeldigheid. Als er geen expliciete ingangsdatum van geldigheid is opgenomen, wordt de datum van het brondocument overgenomen.",
