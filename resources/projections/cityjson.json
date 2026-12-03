@@ -51,6 +51,9 @@
         "b3_mutatie_ahn4_ahn5": {
           "type": "boolean"
         },
+        "b3_mutatie_ahn5_ahn6": {
+          "type": "boolean"
+        },
         "b3_n_nok": {
           "type": "number"
         },
@@ -66,6 +69,9 @@
         "b3_nodata_fractie_ahn5": {
           "type": "number"
         },
+        "b3_nodata_fractie_ahn6": {
+          "type": "number"
+        },
         "b3_nodata_radius_ahn3": {
           "type": "number"
         },
@@ -73,6 +79,9 @@
           "type": "number"
         },
         "b3_nodata_radius_ahn5": {
+          "type": "number"
+        },
+        "b3_nodata_radius_ahn6": {
           "type": "number"
         },
         "b3_opp_buitenmuur": {
@@ -97,6 +106,9 @@
           "type": "number"
         },
         "b3_puntdichtheid_ahn5": {
+          "type": "number"
+        },
+        "b3_puntdichtheid_ahn6": {
           "type": "number"
         },
         "b3_pw_bron": {
