@@ -379,6 +379,30 @@
     },
     "nullable": false
   },
+  "b3_mutatie_ahn5_ahn6": {
+    "description": {
+      "nl": "`true` als er een significante verandering is gedetecteerd in het pand tussen de AHN5- en AHN6-puntenwolken.",
+      "en": "`true` if a significant change was detected in the building between the AHN5 and AHN6 point clouds."
+    },
+    "semanticType": "flag",
+    "source": "roofer",
+    "type": "bool",
+    "scale": {
+      "nl": "nominaal",
+      "en": "nominal"
+    },
+    "values": {
+      "true": {
+        "en": "There was a significant change detected in the building between the AHN5 and AHN6 point clouds.",
+        "nl": "Er is een significante verandering gedetecteerd in het pand tussen de AHN5- en AHN6-puntenwolken."
+      },
+      "false": {
+        "en": "There was no significant change detected in the building between the AHN5 and AHN6 point clouds.",
+        "nl": "Er is geen significante verandering gedetecteerd in het pand tussen de AHN5- en AHN6-puntenwolken."
+      }
+    },
+    "nullable": false
+  },
   "b3_n_nok": {
     "description": {
       "nl": "Aantal gedetecteerde noklijnen.",
@@ -439,8 +463,23 @@
   },
   "b3_nodata_fractie_ahn5": {
     "description": {
-      "nl": "Fractie van het BAG polygon met onvoldoende AHN4 punten dekking. Alleen punten geclassificeerd als gebouw of grond worden gebruikt.",
-      "en": "Fraction of the footprint area that has no point data in the AHN4 point cloud. Only points classified as building or ground are considered."
+      "nl": "Fractie van het BAG polygon met onvoldoende AHN5 punten dekking. Alleen punten geclassificeerd als gebouw of grond worden gebruikt.",
+      "en": "Fraction of the footprint area that has no point data in the AHN5 point cloud. Only points classified as building or ground are considered."
+    },
+    "semanticType": "fraction",
+    "source": "roofer",
+    "type": "float",
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": false
+  },
+  "b3_nodata_fractie_ahn6": {
+    "description": {
+      "nl": "Fractie van het BAG-polygoon zonder dekking van de AHN6-puntenwolk. Alleen punten geclassificeerd als gebouw of grond worden gebruikt.",
+      "en": "Fraction of the footprint area that has no point data in the AHN6 point cloud. Only points classified as building or ground are considered."
     },
     "semanticType": "fraction",
     "source": "roofer",
@@ -494,6 +533,25 @@
     "description": {
       "nl": "Straal van de grootste cirkel die binnen het BAG polygoon valt en geen AHN5 punten bevat. Alleen punten geclassificeerd als gebouw of grond worden gebruikt.",
       "en": "Radius of the largest circle inside the BAG polygon without any AHN5 points. Only points classified as building or ground are considered."
+    },
+    "semanticType": "length",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "metre",
+      "nl": "meter"
+    },
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": false
+  },
+  "b3_nodata_radius_ahn6": {
+    "description": {
+      "nl": "Straal van de grootste cirkel die binnen het BAG polygoon valt en geen AHN6 punten bevat. Alleen punten geclassificeerd als gebouw of grond worden gebruikt.",
+      "en": "Radius of the largest circle inside the BAG polygon without any AHN6 points. Only points classified as building or ground are considered."
     },
     "semanticType": "length",
     "source": "roofer",
@@ -713,10 +771,29 @@
     },
     "nullable": false
   },
+  "b3_puntdichtheid_ahn6": {
+    "description": {
+      "nl": "Puntdichtheid van de AHN6-puntenwolk voor het pand. Alleen punten geclassificeerd als gebouw of grond worden in beschouwing genomen. Eenheid: punten per vierkante meter.",
+      "en": "Density of the AHN6 point cloud on BAG polygon. Only points classified as building or ground are considered. Unit: points per square metre."
+    },
+    "semanticType": "density",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "points per square metre",
+      "nl": "punten per vierkante meter"
+    },
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": false
+  },
   "b3_pw_bron": {
     "description": {
-      "nl": "Bron van de puntenwolk, bijv. AHN3 of AHN4.",
-      "en": "Source of the point cloud, eg. AHN3 or AHN4."
+      "nl": "Bron van de puntenwolk, bijvoorbeeld AHN5 of AHN6.",
+      "en": "Source of the point cloud, for example AHN5 or AHN6."
     },
     "semanticType": "text",
     "source": "roofer",

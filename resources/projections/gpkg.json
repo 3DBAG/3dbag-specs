@@ -82,6 +82,10 @@
           "column": "attributes__b3_mutatie_ahn4_ahn5",
           "type": "INTEGER"
         },
+        "b3_mutatie_ahn5_ahn6": {
+          "column": "attributes__b3_mutatie_ahn5_ahn6",
+          "type": "INTEGER"
+        },
         "b3_n_nok": {
           "column": "attributes__b3_n_nok",
           "type": "INTEGER"
@@ -102,6 +106,10 @@
           "column": "attributes__b3_nodata_fractie_ahn5",
           "type": "REAL"
         },
+        "b3_nodata_fractie_ahn6": {
+          "column": "attributes__b3_nodata_fractie_ahn6",
+          "type": "REAL"
+        },
         "b3_nodata_radius_ahn3": {
           "column": "attributes__b3_nodata_radius_ahn3",
           "type": "REAL"
@@ -112,6 +120,10 @@
         },
         "b3_nodata_radius_ahn5": {
           "column": "attributes__b3_nodata_radius_ahn5",
+          "type": "REAL"
+        },
+        "b3_nodata_radius_ahn6": {
+          "column": "attributes__b3_nodata_radius_ahn6",
           "type": "REAL"
         },
         "b3_opp_buitenmuur": {
@@ -144,6 +156,10 @@
         },
         "b3_puntdichtheid_ahn5": {
           "column": "attributes__b3_puntdichtheid_ahn5",
+          "type": "REAL"
+        },
+        "b3_puntdichtheid_ahn6": {
+          "column": "attributes__b3_puntdichtheid_ahn6",
           "type": "REAL"
         },
         "b3_pw_bron": {

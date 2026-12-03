@@ -62,6 +62,12 @@
           "noData": 127,
           "encoding": "boolean-integer"
         },
+        "b3_mutatie_ahn5_ahn6": {
+          "componentType": "INT8",
+          "shape": "scalar",
+          "noData": 127,
+          "encoding": "boolean-integer"
+        },
         "b3_n_nok": {
           "componentType": "INT32",
           "shape": "scalar",
@@ -87,6 +93,11 @@
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
         },
+        "b3_nodata_fractie_ahn6": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
         "b3_nodata_radius_ahn3": {
           "componentType": "FLOAT32",
           "shape": "scalar",
@@ -98,6 +109,11 @@
           "noData": 3.4028234663852886e+38
         },
         "b3_nodata_radius_ahn5": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_nodata_radius_ahn6": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -138,6 +154,11 @@
           "noData": 3.4028234663852886e+38
         },
         "b3_puntdichtheid_ahn5": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_puntdichtheid_ahn6": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -293,6 +314,12 @@
           "noData": 127,
           "encoding": "boolean-integer"
         },
+        "b3_mutatie_ahn5_ahn6": {
+          "componentType": "INT8",
+          "shape": "scalar",
+          "noData": 127,
+          "encoding": "boolean-integer"
+        },
         "b3_n_nok": {
           "componentType": "INT32",
           "shape": "scalar",
@@ -318,6 +345,11 @@
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
         },
+        "b3_nodata_fractie_ahn6": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
         "b3_nodata_radius_ahn3": {
           "componentType": "FLOAT32",
           "shape": "scalar",
@@ -329,6 +361,11 @@
           "noData": 3.4028234663852886e+38
         },
         "b3_nodata_radius_ahn5": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_nodata_radius_ahn6": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -369,6 +406,11 @@
           "noData": 3.4028234663852886e+38
         },
         "b3_puntdichtheid_ahn5": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_puntdichtheid_ahn6": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -524,6 +566,12 @@
           "noData": 127,
           "encoding": "boolean-integer"
         },
+        "b3_mutatie_ahn5_ahn6": {
+          "componentType": "INT8",
+          "shape": "scalar",
+          "noData": 127,
+          "encoding": "boolean-integer"
+        },
         "b3_n_nok": {
           "componentType": "INT32",
           "shape": "scalar",
@@ -549,6 +597,11 @@
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
         },
+        "b3_nodata_fractie_ahn6": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
         "b3_nodata_radius_ahn3": {
           "componentType": "FLOAT32",
           "shape": "scalar",
@@ -560,6 +613,11 @@
           "noData": 3.4028234663852886e+38
         },
         "b3_nodata_radius_ahn5": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_nodata_radius_ahn6": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -600,6 +658,11 @@
           "noData": 3.4028234663852886e+38
         },
         "b3_puntdichtheid_ahn5": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_puntdichtheid_ahn6": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38

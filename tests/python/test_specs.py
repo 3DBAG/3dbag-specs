@@ -290,6 +290,29 @@ def test_attribute_ogc3dtiles():
         assert prop.encoding is None
 
 
+def test_ahn6_attributes_are_projected_in_all_formats():
+    fields = {
+        "b3_mutatie_ahn5_ahn6",
+        "b3_nodata_fractie_ahn6",
+        "b3_nodata_radius_ahn6",
+        "b3_puntdichtheid_ahn6",
+    }
+    assert fields <= load_attributes().keys()
+    assert fields <= load_cityjson_projection().objects["Building"].keys()
+
+    building = next(
+        c
+        for c in load_geopackage_projection().containers
+        if c.selector and c.selector.city_object_type == "Building"
+    )
+    assert fields <= building.attributes.keys()
+
+    tilesets = load_ogc3dtiles_projection().tilesets
+    assert {tileset.lod for tileset in tilesets} == {"lod12", "lod13", "lod22"}
+    for tileset in tilesets:
+        assert fields <= tileset.properties.keys()
+
+
 def test_load_from_package():
     """Load semantic definitions and the two other native projections."""
     assert load_attributes()["identificatie"].nullable is False
