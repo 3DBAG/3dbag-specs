@@ -28,12 +28,7 @@
           "shape": "scalar",
           "nullEncoding": "empty-string"
         },
-        "b3_h_maaiveld": {
-          "componentType": "FLOAT32",
-          "shape": "scalar",
-          "noData": 3.4028234663852886e+38
-        },
-        "b3_h_nok": {
+        "b3_h_gebouw": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -235,6 +230,16 @@
           "componentType": "STRING",
           "shape": "scalar",
           "nullEncoding": "empty-string"
+        },
+        "b3_z_maaiveld": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_z_nok": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
         },
         "identificatie": {
           "componentType": "STRING",
@@ -280,12 +285,7 @@
           "shape": "scalar",
           "nullEncoding": "empty-string"
         },
-        "b3_h_maaiveld": {
-          "componentType": "FLOAT32",
-          "shape": "scalar",
-          "noData": 3.4028234663852886e+38
-        },
-        "b3_h_nok": {
+        "b3_h_gebouw": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -487,6 +487,16 @@
           "componentType": "STRING",
           "shape": "scalar",
           "nullEncoding": "empty-string"
+        },
+        "b3_z_maaiveld": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_z_nok": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
         },
         "identificatie": {
           "componentType": "STRING",
@@ -532,12 +542,7 @@
           "shape": "scalar",
           "nullEncoding": "empty-string"
         },
-        "b3_h_maaiveld": {
-          "componentType": "FLOAT32",
-          "shape": "scalar",
-          "noData": 3.4028234663852886e+38
-        },
-        "b3_h_nok": {
+        "b3_h_gebouw": {
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
@@ -739,6 +744,16 @@
           "componentType": "STRING",
           "shape": "scalar",
           "nullEncoding": "empty-string"
+        },
+        "b3_z_maaiveld": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
+        },
+        "b3_z_nok": {
+          "componentType": "FLOAT32",
+          "shape": "scalar",
+          "noData": 3.4028234663852886e+38
         },
         "identificatie": {
           "componentType": "STRING",

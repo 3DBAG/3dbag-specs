@@ -224,7 +224,7 @@ def test_float_sentinel_fits_component(
     edit_json(
         bundle_root,
         "projections/ogc3dtiles.json",
-        lambda data: data["tilesets"][0]["properties"]["b3_h_maaiveld"].update(
+        lambda data: data["tilesets"][0]["properties"]["b3_z_maaiveld"].update(
             componentType=component, noData=sentinel
         ),
     )
@@ -311,6 +311,17 @@ def test_ahn6_attributes_are_projected_in_all_formats():
     assert {tileset.lod for tileset in tilesets} == {"lod12", "lod13", "lod22"}
     for tileset in tilesets:
         assert fields <= tileset.properties.keys()
+
+
+def test_building_height_is_an_object_attribute():
+    height = load_attributes()["b3_h_gebouw"]
+    assert height.type == AttributeType(BaseType.FLOAT)
+    assert height.nullable
+
+    cityjson = load_cityjson_projection()
+    assert "b3_h_gebouw" in cityjson.objects["Building"]
+    assert "b3_z_max" in cityjson.semantic_surfaces["RoofSurface"]
+    assert "b3_h_gebouw" not in cityjson.semantic_surfaces["RoofSurface"]
 
 
 def test_load_from_package():
