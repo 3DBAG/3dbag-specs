@@ -38,28 +38,8 @@
           "column": "attributes__b3_extrusie",
           "type": "TEXT"
         },
-        "b3_h_dak_50p": {
-          "column": "attributes__b3_h_dak_50p",
-          "type": "REAL"
-        },
-        "b3_h_dak_70p": {
-          "column": "attributes__b3_h_dak_70p",
-          "type": "REAL"
-        },
-        "b3_h_dak_max": {
-          "column": "attributes__b3_h_dak_max",
-          "type": "REAL"
-        },
-        "b3_h_dak_min": {
-          "column": "attributes__b3_h_dak_min",
-          "type": "REAL"
-        },
-        "b3_h_maaiveld": {
-          "column": "attributes__b3_h_maaiveld",
-          "type": "REAL"
-        },
-        "b3_h_nok": {
-          "column": "attributes__b3_h_nok",
+        "b3_h_gebouw": {
+          "column": "attributes__b3_h_gebouw",
           "type": "REAL"
         },
         "b3_is_glas_dak": {
@@ -225,6 +205,30 @@
           "column": "attributes__b3_woningtypering",
           "type": "TEXT"
         },
+        "b3_z_dak_50p": {
+          "column": "attributes__b3_z_dak_50p",
+          "type": "REAL"
+        },
+        "b3_z_dak_70p": {
+          "column": "attributes__b3_z_dak_70p",
+          "type": "REAL"
+        },
+        "b3_z_dak_min": {
+          "column": "attributes__b3_z_dak_min",
+          "type": "REAL"
+        },
+        "b3_z_maaiveld": {
+          "column": "attributes__b3_z_maaiveld",
+          "type": "REAL"
+        },
+        "b3_z_max": {
+          "column": "attributes__b3_z_max",
+          "type": "REAL"
+        },
+        "b3_z_nok": {
+          "column": "attributes__b3_z_nok",
+          "type": "REAL"
+        },
         "begingeldigheid": {
           "column": "attributes__begingeldigheid",
           "type": "TEXT"
@@ -364,22 +368,6 @@
           "column": "attributes__b3_azimut",
           "type": "REAL"
         },
-        "b3_h_dak_50p": {
-          "column": "attributes__b3_h_dak_50p",
-          "type": "REAL"
-        },
-        "b3_h_dak_70p": {
-          "column": "attributes__b3_h_dak_70p",
-          "type": "REAL"
-        },
-        "b3_h_dak_max": {
-          "column": "attributes__b3_h_dak_max",
-          "type": "REAL"
-        },
-        "b3_h_dak_min": {
-          "column": "attributes__b3_h_dak_min",
-          "type": "REAL"
-        },
         "b3_hellingshoek": {
           "column": "attributes__b3_hellingshoek",
           "type": "REAL"
@@ -391,6 +379,22 @@
         "b3_overbouw_hoogtebron": {
           "column": "attributes__b3_overbouw_hoogtebron",
           "type": "TEXT"
+        },
+        "b3_z_dak_50p": {
+          "column": "attributes__b3_z_dak_50p",
+          "type": "REAL"
+        },
+        "b3_z_dak_70p": {
+          "column": "attributes__b3_z_dak_70p",
+          "type": "REAL"
+        },
+        "b3_z_dak_min": {
+          "column": "attributes__b3_z_dak_min",
+          "type": "REAL"
+        },
+        "b3_z_max": {
+          "column": "attributes__b3_z_max",
+          "type": "REAL"
         }
       }
     },
