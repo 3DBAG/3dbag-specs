@@ -147,107 +147,13 @@
     },
     "nullable": false
   },
-  "b3_h_dak_50p": {
+  "b3_h_gebouw": {
     "description": {
-      "nl": "Medianhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
-      "en": "Median elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
-    },
-    "semanticType": "elevation",
-    "source": "roofer",
-    "type": "float",
-    "unit": {
-      "en": "metre",
-      "nl": "meter"
-    },
-    "precision": 2,
-    "scale": {
-      "nl": "ratio",
-      "en": "ratio"
-    },
-    "nullable": true
-  },
-  "b3_h_dak_70p": {
-    "description": {
-      "nl": "De 70e percentielhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
-      "en": "The 70th percentile elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
-    },
-    "semanticType": "elevation",
-    "source": "roofer",
-    "type": "float",
-    "unit": {
-      "en": "metre",
-      "nl": "meter"
-    },
-    "precision": 2,
-    "scale": {
-      "nl": "ratio",
-      "en": "ratio"
-    },
-    "nullable": true
-  },
-  "b3_h_dak_max": {
-    "description": {
-      "nl": "Maximumhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
-      "en": "Maximum elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
-    },
-    "semanticType": "elevation",
-    "source": "roofer",
-    "type": "float",
-    "unit": {
-      "en": "metre",
-      "nl": "meter"
-    },
-    "precision": 2,
-    "scale": {
-      "nl": "ratio",
-      "en": "ratio"
-    },
-    "nullable": true
-  },
-  "b3_h_dak_min": {
-    "description": {
-      "nl": "Minimumhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
-      "en": "Minimum elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
-    },
-    "semanticType": "elevation",
-    "source": "roofer",
-    "type": "float",
-    "unit": {
-      "en": "metre",
-      "nl": "meter"
-    },
-    "precision": 2,
-    "scale": {
-      "nl": "ratio",
-      "en": "ratio"
-    },
-    "nullable": true
-  },
-  "b3_h_maaiveld": {
-    "description": {
-      "nl": "Elevatie boven zeeniveau (NAP) op het maaiveldniveau van het pand. Berekend als het 5e percentiel van de maaiveldpunten gevonden binnen een radius van 4 meter van het pand.",
-      "en": "Elevation above sea level (Amsterdam Ordnance Datum) at the ground level of the building. Calculated as the 5th percentile of the ground points found within a 4 meter radius of the building."
-    },
-    "semanticType": "elevation",
-    "source": "roofer",
-    "type": "float",
-    "unit": {
-      "en": "metre",
-      "nl": "meter"
-    },
-    "scale": {
-      "nl": "ratio",
-      "en": "ratio"
-    },
-    "nullable": false
-  },
-  "b3_h_nok": {
-    "description": {
-      "nl": "Hoogte van de langste noklijn van het pand.",
-      "en": "Height of the longest ridge line of the building."
+      "nl": "Hoogte van het pand in meters, berekend als de hoogste `b3_z_max` van de gereconstrueerde dakvlakken min `b3_z_maaiveld`. Als een van beide ontbreekt, is de waarde leeg.",
+      "en": "Height of the building in metres, calculated as the highest `b3_z_max` of its reconstructed roof surfaces minus `b3_z_maaiveld`. The value is null if either elevation is missing."
     },
     "semanticType": "length",
-    "source": "roofer",
+    "source": "3dbag-pipeline",
     "type": "float",
     "unit": {
       "en": "metre",
@@ -662,20 +568,6 @@
     },
     "nullable": true
   },
-  "b3_pand_deel_id": {
-    "description": {
-      "nl": "Panddeel ID. Een pand kan meerdere delen hebben wanneer het is opgedeeld vanwege ondergrondse delen.",
-      "en": "Buildingpart ID. A building can have multiple parts when it was cut into parts because of underground parts."
-    },
-    "semanticType": "identifier",
-    "source": "roofer",
-    "type": "int",
-    "scale": {
-      "nl": "nominaal",
-      "en": "nominal"
-    },
-    "nullable": false
-  },
   "b3_overbouw_betrouwbaarheidsscore": {
     "description": {
       "nl": "Betrouwbaarheidsscore tussen 0 en 1 voor de geschatte plafondhoogte van de overbouw. De waarde kan null zijn als er geen score beschikbaar is.",
@@ -711,6 +603,20 @@
         "nl": "Een schatting op basis van lidarpunten die vanaf straatniveau zijn ingewonnen.",
         "en": "An estimate based on lidar points collected at street level."
       }
+    },
+    "nullable": false
+  },
+  "b3_pand_deel_id": {
+    "description": {
+      "nl": "Panddeel ID. Een pand kan meerdere delen hebben wanneer het is opgedeeld vanwege ondergrondse delen.",
+      "en": "Buildingpart ID. A building can have multiple parts when it was cut into parts because of underground parts."
+    },
+    "semanticType": "identifier",
+    "source": "roofer",
+    "type": "int",
+    "scale": {
+      "nl": "nominaal",
+      "en": "nominal"
     },
     "nullable": false
   },
@@ -1107,6 +1013,119 @@
         "nl": "Woning in een cluster van één pand.",
         "en": "Detached dwelling in a cluster of one building."
       }
+    },
+    "nullable": true
+  },
+  "b3_z_dak_50p": {
+    "description": {
+      "nl": "Medianhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
+      "en": "Median elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
+    },
+    "semanticType": "elevation",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "metre",
+      "nl": "meter"
+    },
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": true
+  },
+  "b3_z_dak_70p": {
+    "description": {
+      "nl": "De 70e percentielhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
+      "en": "The 70th percentile elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
+    },
+    "semanticType": "elevation",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "metre",
+      "nl": "meter"
+    },
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": true
+  },
+  "b3_z_dak_min": {
+    "description": {
+      "nl": "Minimumhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
+      "en": "Minimum elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
+    },
+    "semanticType": "elevation",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "metre",
+      "nl": "meter"
+    },
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": true
+  },
+  "b3_z_maaiveld": {
+    "description": {
+      "nl": "Elevatie boven zeeniveau (NAP) op het maaiveldniveau van het pand. Berekend als het 5e percentiel van de maaiveldpunten gevonden binnen een radius van 4 meter van het pand.",
+      "en": "Elevation above sea level (Amsterdam Ordnance Datum) at the ground level of the building. Calculated as the 5th percentile of the ground points found within a 4 meter radius of the building."
+    },
+    "semanticType": "elevation",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "metre",
+      "nl": "meter"
+    },
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": false
+  },
+  "b3_z_max": {
+    "description": {
+      "nl": "Maximumhoogte op dakdeel gebaseerd op het gereconstrueerde 3D-model in LoD2.2. Gegeven als hoogte boven zeeniveau (NAP).",
+      "en": "Maximum elevation on roof surface based on reconstructed 3D model in LoD2.2. Given as elevation above sea level (NAP)."
+    },
+    "semanticType": "elevation",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "metre",
+      "nl": "meter"
+    },
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": true
+  },
+  "b3_z_nok": {
+    "description": {
+      "nl": "Elevatie van de hoogste noklijn van het pand.",
+      "en": "Elevation of the highest roof ridge of the building."
+    },
+    "semanticType": "elevation",
+    "source": "roofer",
+    "type": "float",
+    "unit": {
+      "en": "metre",
+      "nl": "meter"
+    },
+    "precision": 2,
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
     },
     "nullable": true
   },
