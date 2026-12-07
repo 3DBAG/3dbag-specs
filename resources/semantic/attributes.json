@@ -1284,6 +1284,20 @@
     "valueFormat": "YYYY",
     "nullable": false
   },
+  "op_bag_lijnstuk": {
+    "description": {
+      "nl": "Geeft aan of het vlak op een lijnstuk van de BAG pandgeometrie ligt.",
+      "en": "Indicates whether the surface lies on a line segment of the BAG building geometry."
+    },
+    "semanticType": "flag",
+    "source": "roofer",
+    "type": "bool",
+    "scale": {
+      "nl": "nominaal",
+      "en": "nominal"
+    },
+    "nullable": true
+  },
   "status": {
     "description": {
       "nl": "De fase van de levenscyclus van een pand, waarin het betreffende pand zich bevindt.",
