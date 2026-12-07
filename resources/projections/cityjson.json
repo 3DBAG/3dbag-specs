@@ -221,6 +221,9 @@
         },
         "b3_overbouw_hoogtebron": {
           "type": "string"
+        },
+        "b3_overbouw_is_doorgang": {
+          "type": "boolean"
         }
       }
     },

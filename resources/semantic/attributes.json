@@ -604,7 +604,21 @@
         "en": "An estimate based on lidar points collected at street level."
       }
     },
-    "nullable": false
+    "nullable": true
+  },
+  "b3_overbouw_is_doorgang": {
+    "description": {
+      "nl": "Geeft aan of de overbouw een doorgang is (meer dan één buitenopening).",
+      "en": "Indicates whether the underpass is pass-through (more than one exterior opening)."
+    },
+    "semanticType": "flag",
+    "source": "underpasses",
+    "type": "bool",
+    "scale": {
+      "nl": "nominaal",
+      "en": "nominal"
+    },
+    "nullable": true
   },
   "b3_pand_deel_id": {
     "description": {

@@ -380,6 +380,10 @@
           "column": "attributes__b3_overbouw_hoogtebron",
           "type": "TEXT"
         },
+        "b3_overbouw_is_doorgang": {
+          "column": "attributes__b3_overbouw_is_doorgang",
+          "type": "INTEGER"
+        },
         "b3_z_dak_50p": {
           "column": "attributes__b3_z_dak_50p",
           "type": "REAL"
