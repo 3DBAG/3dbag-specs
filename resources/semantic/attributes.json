@@ -1284,7 +1284,7 @@
     "valueFormat": "YYYY",
     "nullable": false
   },
-  "op_bag_lijnstuk": {
+  "b3_op_bag_lijnstuk": {
     "description": {
       "nl": "Geeft aan of het vlak op een lijnstuk van de BAG pandgeometrie ligt.",
       "en": "Indicates whether the surface lies on a line segment of the BAG building geometry."

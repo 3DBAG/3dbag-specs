@@ -251,7 +251,7 @@
     },
     "WallSurface": {
       "attributes": {
-        "op_bag_lijnstuk": {
+        "b3_op_bag_lijnstuk": {
           "type": "boolean"
         }
       }
