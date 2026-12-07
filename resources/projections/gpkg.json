@@ -399,6 +399,10 @@
         "b3_z_max": {
           "column": "attributes__b3_z_max",
           "type": "REAL"
+        },
+        "op_bag_lijnstuk": {
+          "column": "attributes__op_bag_lijnstuk",
+          "type": "INTEGER"
         }
       }
     },
