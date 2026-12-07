@@ -209,6 +209,9 @@
         "documentnummer": {
           "valueType": "IFCLABEL"
         },
+        "fid": {
+          "valueType": "IFCINTEGER"
+        },
         "geconstateerd": {
           "valueType": "IFCBOOLEAN"
         },

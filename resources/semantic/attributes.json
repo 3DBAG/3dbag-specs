@@ -1217,6 +1217,20 @@
     "valueFormat": "%Y-%m-%dT%H:%M:%S%.3f",
     "nullable": true
   },
+  "fid": {
+    "description": {
+      "nl": "Unieke feature-ID van het object, toegekend bij het inlezen van de brongegevens.",
+      "en": "Unique feature ID of the object, assigned when loading the source data."
+    },
+    "semanticType": "identifier",
+    "source": "tyler-multiformat",
+    "type": "int",
+    "scale": {
+      "nl": "nominaal",
+      "en": "nominal"
+    },
+    "nullable": false
+  },
   "geconstateerd": {
     "description": {
       "nl": "Een aanduiding waarmee kan worden aangegeven dat een pand in de registratie is opgenomen als gevolg van een feitelijke constatering, zonder dat er op het moment van opname sprake was van een regulier brondocument voor deze opname.",
