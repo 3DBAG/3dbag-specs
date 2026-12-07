@@ -400,8 +400,8 @@
           "column": "attributes__b3_z_max",
           "type": "REAL"
         },
-        "op_bag_lijnstuk": {
-          "column": "attributes__op_bag_lijnstuk",
+        "b3_op_bag_lijnstuk": {
+          "column": "attributes__b3_op_bag_lijnstuk",
           "type": "INTEGER"
         }
       }
