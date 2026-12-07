@@ -249,6 +249,10 @@
           "column": "attributes__eindregistratie",
           "type": "TEXT"
         },
+        "fid": {
+          "column": "attributes__fid",
+          "type": "INTEGER"
+        },
         "geconstateerd": {
           "column": "attributes__geconstateerd",
           "type": "BOOLEAN"

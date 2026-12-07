@@ -9,6 +9,7 @@ import pytest
 from bag3d.specs.projections import geopackage
 from bag3d.specs.projections.cityjson import load_cityjson_projection
 from bag3d.specs.projections.geopackage import load_geopackage_projection
+from bag3d.specs.projections.ifc import load_ifc_projection
 from bag3d.specs.projections.ogc3dtiles import load_ogc3dtiles_projection
 from bag3d.specs.resources import resource_file
 from bag3d.specs.semantic import Attribute, AttributeType, BaseType, load_attributes
@@ -44,6 +45,7 @@ def test_get_resource_file_path(tmp_path):
         "projections/cityjson",
         "projections/gpkg",
         "projections/ogc3dtiles",
+        "projections/ifc",
     ):
         assert validate_json_file(
             resource_file(f"{name}.schema.json"), resource_file(f"{name}.json")
@@ -290,6 +292,26 @@ def test_attribute_ogc3dtiles():
         assert prop.encoding is None
 
 
+def test_attribute_ifc():
+    """The IFC loader exposes property sets and per-LoD structure."""
+    projection = load_ifc_projection()
+    assert projection.schema == "IFC4"
+    assert projection.projected_crs == "EPSG:7415"
+    assert {lod.lod for lod in projection.lods} == {"0", "1.2", "1.3", "2.2"}
+
+    attrs = projection.property_sets["3DBAG_attributes"]
+    assert attrs.applies_to == "IfcBuilding"
+    assert attrs.native is False
+    assert attrs.attributes["b3_h_gebouw"].value_type == "IFCREAL"
+    assert attrs.attributes["b3_bevat_overbouw"].value_type == "IFCBOOLEAN"
+    assert attrs.attributes["b3_pw_datum"].value_type == "IFCINTEGER"
+    assert attrs.attributes["b3_val3dity_lod22"].value_type == "IFCLABEL"
+
+    common = projection.property_sets["Pset_BuildingCommon"]
+    assert common.native is True
+    assert common.attributes["BuildingID"].value_type == "IFCIDENTIFIER"
+
+
 def test_ahn6_attributes_are_projected_in_all_formats():
     fields = {
         "b3_mutatie_ahn5_ahn6",
@@ -311,6 +333,11 @@ def test_ahn6_attributes_are_projected_in_all_formats():
     assert {tileset.lod for tileset in tilesets} == {"lod12", "lod13", "lod22"}
     for tileset in tilesets:
         assert fields <= tileset.properties.keys()
+
+    assert (
+        fields
+        <= load_ifc_projection().property_sets["3DBAG_attributes"].attributes.keys()
+    )
 
 
 def test_building_height_is_an_object_attribute():

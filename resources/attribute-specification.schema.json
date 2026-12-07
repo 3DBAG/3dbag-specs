@@ -11,11 +11,12 @@
     "projections": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["cityjson", "gpkg", "ogc3dtiles"],
+      "required": ["cityjson", "gpkg", "ogc3dtiles", "ifc"],
       "properties": {
         "cityjson": {"type": "string", "minLength": 1},
         "gpkg": {"type": "string", "minLength": 1},
-        "ogc3dtiles": {"type": "string", "minLength": 1}
+        "ogc3dtiles": {"type": "string", "minLength": 1},
+        "ifc": {"type": "string", "minLength": 1}
       }
     }
   }

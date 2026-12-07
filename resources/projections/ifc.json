@@ -1,0 +1,254 @@
+{
+  "format": "ifc",
+  "schema": "IFC4",
+  "viewDefinition": "DesignTransferView",
+  "projectedCRS": "EPSG:7415",
+  "lods": [
+    {
+      "lod": "0",
+      "cityObjectType": "Building",
+      "elements": [
+        "IfcBuildingElementProxy"
+      ]
+    },
+    {
+      "lod": "1.2",
+      "cityObjectType": "BuildingPart",
+      "elements": [
+        "IfcWall",
+        "IfcRoof",
+        "IfcSlab"
+      ]
+    },
+    {
+      "lod": "1.3",
+      "cityObjectType": "BuildingPart",
+      "elements": [
+        "IfcWall",
+        "IfcRoof",
+        "IfcSlab"
+      ]
+    },
+    {
+      "lod": "2.2",
+      "cityObjectType": "BuildingPart",
+      "elements": [
+        "IfcWall",
+        "IfcRoof",
+        "IfcSlab",
+        "IfcCovering"
+      ]
+    }
+  ],
+  "propertySets": {
+    "3DBAG_attributes": {
+      "appliesTo": "IfcBuilding",
+      "attributes": {
+        "b3_bag_bag_overlap": {
+          "valueType": "IFCREAL"
+        },
+        "b3_bevat_overbouw": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_bouwlagen": {
+          "valueType": "IFCINTEGER"
+        },
+        "b3_dak_type": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_extrusie": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_h_gebouw": {
+          "valueType": "IFCREAL"
+        },
+        "b3_is_glas_dak": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_kas_warenhuis": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_kwaliteitsindicator": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_mutatie_ahn3_ahn4": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_mutatie_ahn4_ahn5": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_mutatie_ahn5_ahn6": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_n_nok": {
+          "valueType": "IFCINTEGER"
+        },
+        "b3_n_vlakken": {
+          "valueType": "IFCINTEGER"
+        },
+        "b3_nodata_fractie_ahn3": {
+          "valueType": "IFCREAL"
+        },
+        "b3_nodata_fractie_ahn4": {
+          "valueType": "IFCREAL"
+        },
+        "b3_nodata_fractie_ahn5": {
+          "valueType": "IFCREAL"
+        },
+        "b3_nodata_fractie_ahn6": {
+          "valueType": "IFCREAL"
+        },
+        "b3_nodata_radius_ahn3": {
+          "valueType": "IFCREAL"
+        },
+        "b3_nodata_radius_ahn4": {
+          "valueType": "IFCREAL"
+        },
+        "b3_nodata_radius_ahn5": {
+          "valueType": "IFCREAL"
+        },
+        "b3_nodata_radius_ahn6": {
+          "valueType": "IFCREAL"
+        },
+        "b3_opp_buitenmuur": {
+          "valueType": "IFCREAL"
+        },
+        "b3_opp_dak_plat": {
+          "valueType": "IFCREAL"
+        },
+        "b3_opp_dak_schuin": {
+          "valueType": "IFCREAL"
+        },
+        "b3_opp_grond": {
+          "valueType": "IFCREAL"
+        },
+        "b3_opp_scheidingsmuur": {
+          "valueType": "IFCREAL"
+        },
+        "b3_puntdichtheid_ahn3": {
+          "valueType": "IFCREAL"
+        },
+        "b3_puntdichtheid_ahn4": {
+          "valueType": "IFCREAL"
+        },
+        "b3_puntdichtheid_ahn5": {
+          "valueType": "IFCREAL"
+        },
+        "b3_puntdichtheid_ahn6": {
+          "valueType": "IFCREAL"
+        },
+        "b3_pw_bron": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_pw_datum": {
+          "valueType": "IFCINTEGER"
+        },
+        "b3_pw_onvoldoende": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "b3_pw_selectie_reden": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_rmse_lod12": {
+          "valueType": "IFCREAL"
+        },
+        "b3_rmse_lod13": {
+          "valueType": "IFCREAL"
+        },
+        "b3_rmse_lod22": {
+          "valueType": "IFCREAL"
+        },
+        "b3_t_run": {
+          "valueType": "IFCINTEGER"
+        },
+        "b3_val3dity_lod12": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_val3dity_lod13": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_val3dity_lod22": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_volume_lod12": {
+          "valueType": "IFCREAL"
+        },
+        "b3_volume_lod13": {
+          "valueType": "IFCREAL"
+        },
+        "b3_volume_lod22": {
+          "valueType": "IFCREAL"
+        },
+        "b3_woningtypering": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_z_dak_50p": {
+          "valueType": "IFCREAL"
+        },
+        "b3_z_dak_70p": {
+          "valueType": "IFCREAL"
+        },
+        "b3_z_dak_min": {
+          "valueType": "IFCREAL"
+        },
+        "b3_z_maaiveld": {
+          "valueType": "IFCREAL"
+        },
+        "b3_z_max": {
+          "valueType": "IFCREAL"
+        },
+        "b3_z_nok": {
+          "valueType": "IFCREAL"
+        },
+        "begingeldigheid": {
+          "valueType": "IFCLABEL"
+        },
+        "documentdatum": {
+          "valueType": "IFCLABEL"
+        },
+        "documentnummer": {
+          "valueType": "IFCLABEL"
+        },
+        "fid": {
+          "valueType": "IFCINTEGER"
+        },
+        "geconstateerd": {
+          "valueType": "IFCBOOLEAN"
+        },
+        "identificatie": {
+          "valueType": "IFCLABEL"
+        },
+        "oorspronkelijkbouwjaar": {
+          "valueType": "IFCINTEGER"
+        },
+        "status": {
+          "valueType": "IFCLABEL"
+        },
+        "tijdstipregistratie": {
+          "valueType": "IFCLABEL"
+        },
+        "tijdstipregistratielv": {
+          "valueType": "IFCLABEL"
+        },
+        "voorkomenidentificatie": {
+          "valueType": "IFCINTEGER"
+        }
+      }
+    },
+    "Pset_BuildingCommon": {
+      "appliesTo": "IfcBuilding",
+      "native": true,
+      "attributes": {
+        "BuildingID": {
+          "valueType": "IFCIDENTIFIER"
+        },
+        "NumberOfStories": {
+          "valueType": "IFCINTEGER"
+        },
+        "YearOfConstruction": {
+          "valueType": "IFCLABEL"
+        }
+      }
+    }
+  }
+}

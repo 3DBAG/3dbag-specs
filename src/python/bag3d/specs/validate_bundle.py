@@ -13,7 +13,7 @@ from bag3d.specs.projections.geopackage import attribute_column_name
 from bag3d.specs.validate_json import read_json, validate_semantic_rules
 
 CONTRACT_VERSION = "1.0"
-PROJECTIONS = {"cityjson", "gpkg", "ogc3dtiles"}
+PROJECTIONS = {"cityjson", "gpkg", "ogc3dtiles", "ifc"}
 INTEGER_COMPONENTS = {
     "INT8": (-(2**7), 2**7 - 1),
     "UINT8": (0, 2**8 - 1),
@@ -312,6 +312,26 @@ def _compatible_tiles(
         )
 
 
+def _compatible_ifc(name: str, entry: dict[str, Any], semantic: dict[str, Any]) -> None:
+    value_type = semantic[name]["type"]
+    expected = {
+        "int": ("IFCINTEGER",),
+        "float": ("IFCREAL",),
+        "bool": ("IFCBOOLEAN",),
+        "string": ("IFCLABEL",),
+        # Years are integer values; other dates are string labels.
+        "date": ("IFCLABEL", "IFCINTEGER"),
+        "datetime": ("IFCLABEL",),
+        # Semantic arrays are JSON text inside a label.
+        "array": ("IFCLABEL",),
+    }[value_type]
+    if entry["valueType"] not in expected:
+        raise ValueError(
+            f"ifc {name}: expected {' or '.join(expected)} value type "
+            f"for semantic {value_type}"
+        )
+
+
 def _check_references(
     attributes: dict[str, Any], projection: dict[str, Any], format_name: str
 ) -> None:
@@ -327,6 +347,11 @@ def _check_references(
     elif format_name == "gpkg":
         for index, container in enumerate(projection["containers"]):
             check_map(container["attributes"], f"gpkg containers[{index}]")
+    elif format_name == "ifc":
+        for name, property_set in projection["propertySets"].items():
+            if property_set.get("native"):
+                continue
+            check_map(property_set["attributes"], f"ifc propertySets.{name}")
     else:
         for index, tileset in enumerate(projection["tilesets"]):
             check_map(tileset["properties"], f"ogc3dtiles tilesets[{index}]")
@@ -412,6 +437,19 @@ def _validate_tiles(projection: dict[str, Any], semantic: dict[str, Any]) -> Non
             physical_names.add(physical)
 
 
+def _validate_ifc(projection: dict[str, Any], semantic: dict[str, Any]) -> None:
+    lods: set[str] = set()
+    for lod in projection["lods"]:
+        if lod["lod"] in lods:
+            raise ValueError(f"ifc: duplicate lod {lod['lod']!r}")
+        lods.add(lod["lod"])
+    for property_set in projection["propertySets"].values():
+        if property_set.get("native"):
+            continue
+        for attr_name, entry in property_set["attributes"].items():
+            _compatible_ifc(attr_name, entry, semantic)
+
+
 def validate_bundle(manifest_path: Path) -> None:
     """Validate local manifest-linked documents and their cross-file contracts."""
     manifest = _validate_schema(
@@ -455,6 +493,7 @@ def validate_bundle(manifest_path: Path) -> None:
     _validate_cityjson(documents["cityjson"], semantic)
     _validate_gpkg(documents["gpkg"], semantic)
     _validate_tiles(documents["ogc3dtiles"], semantic)
+    _validate_ifc(documents["ifc"], semantic)
 
 
 def validate_bundle_file(manifest_path: Path) -> bool:

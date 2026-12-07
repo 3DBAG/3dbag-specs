@@ -17,6 +17,7 @@ used before a remote release is published.
 from bag3d.specs.semantic import load_attributes
 from bag3d.specs.projections.cityjson import load_cityjson_projection
 from bag3d.specs.projections.geopackage import load_geopackage_projection
+from bag3d.specs.projections.ifc import load_ifc_projection
 from bag3d.specs.projections.ogc3dtiles import load_ogc3dtiles_projection
 
 attributes = load_attributes()
@@ -37,7 +38,7 @@ combined domain model and its physical type conversion helpers.
 
 - `resources/attribute-specification.json` is the versioned entry point. Its relative URI references name the semantic catalogue and available projections.
 - `resources/semantic/attributes.json` and its `.schema.json` define semantic attributes.
-- `resources/projections/{cityjson,gpkg,ogc3dtiles}.json` and their `.schema.json` define the three format projections.
+- `resources/projections/{cityjson,gpkg,ogc3dtiles,ifc}.json` and their `.schema.json` define the four format projections.
 - `bag3d.specs.resources.resource_file("semantic/attributes.json")` locates a
   packaged resource; paths are relative to the resource root.
 
@@ -95,6 +96,18 @@ exporter. BuildingPart identity and surface assignment are represented by
 structural columns and hierarchy tables. Schema mismatches in existing products
 are reported by validators; this migration does not change producer output.
 OBJ remains geometry-only and has no attribute projection.
+
+IFC4 (DesignTransferView) exports one file per LoD (`0`, `1.2`, `1.3` and
+`2.2`). LoD 0 holds an `IfcBuilding` per building with an
+`IfcBuildingElementProxy` footprint; LoD 1.2/1.3/2.2 hold an `IfcBuilding` per
+building part (`CompositionType` `PARTIAL`) decomposed into `IfcWall`,
+`IfcRoof`, `IfcSlab` and, in LoD 2.2, `IfcCovering` elements. Semantic
+attributes are `IfcPropertySingleValue` items in the `3DBAG_attributes`
+property set attached to each `IfcBuilding`; a native `Pset_BuildingCommon`
+property set carries `BuildingID`, `NumberOfStories` and
+`YearOfConstruction`. Floats are `IFCREAL`, integers `IFCINTEGER`, booleans
+`IFCBOOLEAN`, and strings, dates, datetimes and JSON-text arrays are
+`IFCLABEL`. Nullable attributes are omitted.
 
 ## License
 
