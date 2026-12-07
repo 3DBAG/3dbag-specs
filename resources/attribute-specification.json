@@ -4,6 +4,7 @@
   "projections": {
     "cityjson": "projections/cityjson.json",
     "gpkg": "projections/gpkg.json",
-    "ogc3dtiles": "projections/ogc3dtiles.json"
+    "ogc3dtiles": "projections/ogc3dtiles.json",
+    "ifc": "projections/ifc.json"
   }
 }
