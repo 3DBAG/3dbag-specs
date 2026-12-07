@@ -13,7 +13,7 @@ wheels = [
 
 [[package]]
 name = "bag3d-specs"
-version = "2026.11.26"
+version = "2026.12.7"
 source = { editable = "." }
 dependencies = [
     { name = "jsonschema" },
