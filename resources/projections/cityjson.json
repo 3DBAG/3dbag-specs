@@ -233,9 +233,15 @@
     "RoofSurface": {
       "attributes": {
         "b3_azimut": {
+          "lods": [
+            "2.2"
+          ],
           "type": "number"
         },
         "b3_hellingshoek": {
+          "lods": [
+            "2.2"
+          ],
           "type": "number"
         },
         "b3_z_dak_50p": {

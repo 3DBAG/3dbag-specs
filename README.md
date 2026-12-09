@@ -78,10 +78,14 @@ Validate the changed JSON against its adjacent schema, run
 `uv run validate-specs-bundle resources/attribute-specification.json`, and run
 `uv run pytest`. Migration comparisons are one-off checks, not permanent tests.
 
-CityJSON and 3D Tiles preserve their previous attribute selection, including
-`b3_val3dity_lod22` in all three tilesets. Val3dity arrays use native CityJSON
-arrays and native 3D Tiles array properties; GeoPackage stores arrays as JSON
-text. GeoPackage describes Tyler's current
+CityJSON semantic-surface attributes can declare a `lods` list of geometry LoD
+strings. The loader exposes it as a tuple, with `None` meaning the attribute
+applies at every LoD. On `RoofSurface`, `b3_azimut` and `b3_hellingshoek`
+apply only at LoD `2.2`.
+
+All three 3D Tiles tilesets include `b3_val3dity_lod22`. Val3dity arrays use
+native CityJSON arrays and native 3D Tiles array properties; GeoPackage stores
+arrays as JSON text. GeoPackage describes Tyler's current
 `building_multisurface_lod0`, three `buildingpart_solid_lod*` layers, `semantics`
 and hierarchy tables. Object and semantic attribute columns use `attribute__`.
 Boolean columns can be declared as `BOOLEAN` or `INTEGER`, with values stored
