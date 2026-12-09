@@ -19,282 +19,282 @@
       ],
       "attributes": {
         "b3_bag_bag_overlap": {
-          "column": "attributes__b3_bag_bag_overlap",
+          "column": "attribute__b3_bag_bag_overlap",
           "type": "REAL"
         },
         "b3_bevat_overbouw": {
-          "column": "attributes__b3_bevat_overbouw",
+          "column": "attribute__b3_bevat_overbouw",
           "type": "INTEGER"
         },
         "b3_bouwlagen": {
-          "column": "attributes__b3_bouwlagen",
+          "column": "attribute__b3_bouwlagen",
           "type": "INTEGER"
         },
         "b3_dak_type": {
-          "column": "attributes__b3_dak_type",
+          "column": "attribute__b3_dak_type",
           "type": "TEXT"
         },
         "b3_extrusie": {
-          "column": "attributes__b3_extrusie",
+          "column": "attribute__b3_extrusie",
           "type": "TEXT"
         },
         "b3_h_gebouw": {
-          "column": "attributes__b3_h_gebouw",
+          "column": "attribute__b3_h_gebouw",
           "type": "REAL"
         },
         "b3_is_glas_dak": {
-          "column": "attributes__b3_is_glas_dak",
+          "column": "attribute__b3_is_glas_dak",
           "type": "INTEGER"
         },
         "b3_kas_warenhuis": {
-          "column": "attributes__b3_kas_warenhuis",
+          "column": "attribute__b3_kas_warenhuis",
           "type": "INTEGER"
         },
         "b3_kwaliteitsindicator": {
-          "column": "attributes__b3_kwaliteitsindicator",
+          "column": "attribute__b3_kwaliteitsindicator",
           "type": "INTEGER"
         },
         "b3_mutatie_ahn3_ahn4": {
-          "column": "attributes__b3_mutatie_ahn3_ahn4",
+          "column": "attribute__b3_mutatie_ahn3_ahn4",
           "type": "INTEGER"
         },
         "b3_mutatie_ahn4_ahn5": {
-          "column": "attributes__b3_mutatie_ahn4_ahn5",
+          "column": "attribute__b3_mutatie_ahn4_ahn5",
           "type": "INTEGER"
         },
         "b3_mutatie_ahn5_ahn6": {
-          "column": "attributes__b3_mutatie_ahn5_ahn6",
+          "column": "attribute__b3_mutatie_ahn5_ahn6",
           "type": "INTEGER"
         },
         "b3_n_nok": {
-          "column": "attributes__b3_n_nok",
+          "column": "attribute__b3_n_nok",
           "type": "INTEGER"
         },
         "b3_n_vlakken": {
-          "column": "attributes__b3_n_vlakken",
+          "column": "attribute__b3_n_vlakken",
           "type": "INTEGER"
         },
         "b3_nodata_fractie_ahn3": {
-          "column": "attributes__b3_nodata_fractie_ahn3",
+          "column": "attribute__b3_nodata_fractie_ahn3",
           "type": "REAL"
         },
         "b3_nodata_fractie_ahn4": {
-          "column": "attributes__b3_nodata_fractie_ahn4",
+          "column": "attribute__b3_nodata_fractie_ahn4",
           "type": "REAL"
         },
         "b3_nodata_fractie_ahn5": {
-          "column": "attributes__b3_nodata_fractie_ahn5",
+          "column": "attribute__b3_nodata_fractie_ahn5",
           "type": "REAL"
         },
         "b3_nodata_fractie_ahn6": {
-          "column": "attributes__b3_nodata_fractie_ahn6",
+          "column": "attribute__b3_nodata_fractie_ahn6",
           "type": "REAL"
         },
         "b3_nodata_radius_ahn3": {
-          "column": "attributes__b3_nodata_radius_ahn3",
+          "column": "attribute__b3_nodata_radius_ahn3",
           "type": "REAL"
         },
         "b3_nodata_radius_ahn4": {
-          "column": "attributes__b3_nodata_radius_ahn4",
+          "column": "attribute__b3_nodata_radius_ahn4",
           "type": "REAL"
         },
         "b3_nodata_radius_ahn5": {
-          "column": "attributes__b3_nodata_radius_ahn5",
+          "column": "attribute__b3_nodata_radius_ahn5",
           "type": "REAL"
         },
         "b3_nodata_radius_ahn6": {
-          "column": "attributes__b3_nodata_radius_ahn6",
+          "column": "attribute__b3_nodata_radius_ahn6",
           "type": "REAL"
         },
         "b3_opp_buitenmuur": {
-          "column": "attributes__b3_opp_buitenmuur",
+          "column": "attribute__b3_opp_buitenmuur",
           "type": "REAL"
         },
         "b3_opp_dak_plat": {
-          "column": "attributes__b3_opp_dak_plat",
+          "column": "attribute__b3_opp_dak_plat",
           "type": "REAL"
         },
         "b3_opp_dak_schuin": {
-          "column": "attributes__b3_opp_dak_schuin",
+          "column": "attribute__b3_opp_dak_schuin",
           "type": "REAL"
         },
         "b3_opp_grond": {
-          "column": "attributes__b3_opp_grond",
+          "column": "attribute__b3_opp_grond",
           "type": "REAL"
         },
         "b3_opp_scheidingsmuur": {
-          "column": "attributes__b3_opp_scheidingsmuur",
+          "column": "attribute__b3_opp_scheidingsmuur",
           "type": "REAL"
         },
         "b3_puntdichtheid_ahn3": {
-          "column": "attributes__b3_puntdichtheid_ahn3",
+          "column": "attribute__b3_puntdichtheid_ahn3",
           "type": "REAL"
         },
         "b3_puntdichtheid_ahn4": {
-          "column": "attributes__b3_puntdichtheid_ahn4",
+          "column": "attribute__b3_puntdichtheid_ahn4",
           "type": "REAL"
         },
         "b3_puntdichtheid_ahn5": {
-          "column": "attributes__b3_puntdichtheid_ahn5",
+          "column": "attribute__b3_puntdichtheid_ahn5",
           "type": "REAL"
         },
         "b3_puntdichtheid_ahn6": {
-          "column": "attributes__b3_puntdichtheid_ahn6",
+          "column": "attribute__b3_puntdichtheid_ahn6",
           "type": "REAL"
         },
         "b3_pw_bron": {
-          "column": "attributes__b3_pw_bron",
+          "column": "attribute__b3_pw_bron",
           "type": "TEXT"
         },
         "b3_pw_datum": {
-          "column": "attributes__b3_pw_datum",
+          "column": "attribute__b3_pw_datum",
           "type": "TEXT"
         },
         "b3_pw_onvoldoende": {
-          "column": "attributes__b3_pw_onvoldoende",
+          "column": "attribute__b3_pw_onvoldoende",
           "type": "INTEGER"
         },
         "b3_pw_selectie_reden": {
-          "column": "attributes__b3_pw_selectie_reden",
+          "column": "attribute__b3_pw_selectie_reden",
           "type": "TEXT"
         },
         "b3_rmse_lod12": {
-          "column": "attributes__b3_rmse_lod12",
+          "column": "attribute__b3_rmse_lod12",
           "type": "REAL"
         },
         "b3_rmse_lod13": {
-          "column": "attributes__b3_rmse_lod13",
+          "column": "attribute__b3_rmse_lod13",
           "type": "REAL"
         },
         "b3_rmse_lod22": {
-          "column": "attributes__b3_rmse_lod22",
+          "column": "attribute__b3_rmse_lod22",
           "type": "REAL"
         },
         "b3_t_run": {
-          "column": "attributes__b3_t_run",
+          "column": "attribute__b3_t_run",
           "type": "INTEGER"
         },
         "b3_val3dity_lod12": {
-          "column": "attributes__b3_val3dity_lod12",
+          "column": "attribute__b3_val3dity_lod12",
           "type": "TEXT",
           "encoding": "json"
         },
         "b3_val3dity_lod13": {
-          "column": "attributes__b3_val3dity_lod13",
+          "column": "attribute__b3_val3dity_lod13",
           "type": "TEXT",
           "encoding": "json"
         },
         "b3_val3dity_lod22": {
-          "column": "attributes__b3_val3dity_lod22",
+          "column": "attribute__b3_val3dity_lod22",
           "type": "TEXT",
           "encoding": "json"
         },
         "b3_volume_lod12": {
-          "column": "attributes__b3_volume_lod12",
+          "column": "attribute__b3_volume_lod12",
           "type": "REAL"
         },
         "b3_volume_lod13": {
-          "column": "attributes__b3_volume_lod13",
+          "column": "attribute__b3_volume_lod13",
           "type": "REAL"
         },
         "b3_volume_lod22": {
-          "column": "attributes__b3_volume_lod22",
+          "column": "attribute__b3_volume_lod22",
           "type": "REAL"
         },
         "b3_woningtypering": {
-          "column": "attributes__b3_woningtypering",
+          "column": "attribute__b3_woningtypering",
           "type": "TEXT"
         },
         "b3_z_dak_50p": {
-          "column": "attributes__b3_z_dak_50p",
+          "column": "attribute__b3_z_dak_50p",
           "type": "REAL"
         },
         "b3_z_dak_70p": {
-          "column": "attributes__b3_z_dak_70p",
+          "column": "attribute__b3_z_dak_70p",
           "type": "REAL"
         },
         "b3_z_dak_min": {
-          "column": "attributes__b3_z_dak_min",
+          "column": "attribute__b3_z_dak_min",
           "type": "REAL"
         },
         "b3_z_maaiveld": {
-          "column": "attributes__b3_z_maaiveld",
+          "column": "attribute__b3_z_maaiveld",
           "type": "REAL"
         },
         "b3_z_max": {
-          "column": "attributes__b3_z_max",
+          "column": "attribute__b3_z_max",
           "type": "REAL"
         },
         "b3_z_nok": {
-          "column": "attributes__b3_z_nok",
+          "column": "attribute__b3_z_nok",
           "type": "REAL"
         },
         "begingeldigheid": {
-          "column": "attributes__begingeldigheid",
+          "column": "attribute__begingeldigheid",
           "type": "TEXT"
         },
         "documentdatum": {
-          "column": "attributes__documentdatum",
+          "column": "attribute__documentdatum",
           "type": "TEXT"
         },
         "documentnummer": {
-          "column": "attributes__documentnummer",
+          "column": "attribute__documentnummer",
           "type": "TEXT"
         },
         "eindgeldigheid": {
-          "column": "attributes__eindgeldigheid",
+          "column": "attribute__eindgeldigheid",
           "type": "TEXT"
         },
         "eindregistratie": {
-          "column": "attributes__eindregistratie",
+          "column": "attribute__eindregistratie",
           "type": "TEXT"
         },
         "fid": {
-          "column": "attributes__fid",
+          "column": "attribute__fid",
           "type": "INTEGER"
         },
         "geconstateerd": {
-          "column": "attributes__geconstateerd",
+          "column": "attribute__geconstateerd",
           "type": "BOOLEAN"
         },
         "identificatie": {
-          "column": "attributes__identificatie",
+          "column": "attribute__identificatie",
           "type": "TEXT"
         },
         "oorspronkelijkbouwjaar": {
-          "column": "attributes__oorspronkelijkbouwjaar",
+          "column": "attribute__oorspronkelijkbouwjaar",
           "type": "INTEGER"
         },
         "status": {
-          "column": "attributes__status",
+          "column": "attribute__status",
           "type": "TEXT"
         },
         "tijdstipeindregistratielv": {
-          "column": "attributes__tijdstipeindregistratielv",
+          "column": "attribute__tijdstipeindregistratielv",
           "type": "TEXT"
         },
         "tijdstipinactief": {
-          "column": "attributes__tijdstipinactief",
+          "column": "attribute__tijdstipinactief",
           "type": "TEXT"
         },
         "tijdstipinactieflv": {
-          "column": "attributes__tijdstipinactieflv",
+          "column": "attribute__tijdstipinactieflv",
           "type": "TEXT"
         },
         "tijdstipnietbaglv": {
-          "column": "attributes__tijdstipnietbaglv",
+          "column": "attribute__tijdstipnietbaglv",
           "type": "TEXT"
         },
         "tijdstipregistratie": {
-          "column": "attributes__tijdstipregistratie",
+          "column": "attribute__tijdstipregistratie",
           "type": "TEXT"
         },
         "tijdstipregistratielv": {
-          "column": "attributes__tijdstipregistratielv",
+          "column": "attribute__tijdstipregistratielv",
           "type": "TEXT"
         },
         "voorkomenidentificatie": {
-          "column": "attributes__voorkomenidentificatie",
+          "column": "attribute__voorkomenidentificatie",
           "type": "INTEGER"
         }
       }
@@ -369,43 +369,43 @@
       ],
       "attributes": {
         "b3_azimut": {
-          "column": "attributes__b3_azimut",
+          "column": "attribute__b3_azimut",
           "type": "REAL"
         },
         "b3_hellingshoek": {
-          "column": "attributes__b3_hellingshoek",
+          "column": "attribute__b3_hellingshoek",
           "type": "REAL"
         },
         "b3_overbouw_betrouwbaarheidsscore": {
-          "column": "attributes__b3_overbouw_betrouwbaarheidsscore",
+          "column": "attribute__b3_overbouw_betrouwbaarheidsscore",
           "type": "REAL"
         },
         "b3_overbouw_hoogtebron": {
-          "column": "attributes__b3_overbouw_hoogtebron",
+          "column": "attribute__b3_overbouw_hoogtebron",
           "type": "TEXT"
         },
         "b3_overbouw_is_doorgang": {
-          "column": "attributes__b3_overbouw_is_doorgang",
+          "column": "attribute__b3_overbouw_is_doorgang",
           "type": "INTEGER"
         },
         "b3_z_dak_50p": {
-          "column": "attributes__b3_z_dak_50p",
+          "column": "attribute__b3_z_dak_50p",
           "type": "REAL"
         },
         "b3_z_dak_70p": {
-          "column": "attributes__b3_z_dak_70p",
+          "column": "attribute__b3_z_dak_70p",
           "type": "REAL"
         },
         "b3_z_dak_min": {
-          "column": "attributes__b3_z_dak_min",
+          "column": "attribute__b3_z_dak_min",
           "type": "REAL"
         },
         "b3_z_max": {
-          "column": "attributes__b3_z_max",
+          "column": "attribute__b3_z_max",
           "type": "REAL"
         },
         "b3_op_bag_lijnstuk": {
-          "column": "attributes__b3_op_bag_lijnstuk",
+          "column": "attribute__b3_op_bag_lijnstuk",
           "type": "INTEGER"
         }
       }

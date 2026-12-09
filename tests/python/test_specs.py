@@ -125,7 +125,7 @@ def test_get_resource_file_path(tmp_path):
                     bundle_root,
                     "projections/gpkg.json",
                     lambda data: data["containers"][0]["structuralColumns"].append(
-                        "ATTRIBUTES__identificatie"
+                        "ATTRIBUTE__identificatie"
                     ),
                 )
             )
@@ -166,7 +166,7 @@ def test_native_array_requires_compatible_component(
         validate_bundle(bundle_root / "attribute-specification.json")
 
 
-def test_geopackage_omitted_columns_use_attributes_prefix(
+def test_geopackage_omitted_columns_use_attribute_prefix(
     bundle_root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     def omit_columns(data: dict[str, Any]) -> None:
@@ -184,29 +184,29 @@ def test_geopackage_omitted_columns_use_attributes_prefix(
     validate_bundle(bundle_root / "attribute-specification.json")
     containers = load_geopackage_projection().containers
     assert (
-        containers[0].attributes["identificatie"].column == "attributes__identificatie"
+        containers[0].attributes["identificatie"].column == "attribute__identificatie"
     )
     semantics = next(c for c in containers if c.kind == "semantics")
-    assert semantics.attributes["b3_azimut"].column == "attributes__b3_azimut"
+    assert semantics.attributes["b3_azimut"].column == "attribute__b3_azimut"
 
 
-def test_geopackage_rejects_singular_attribute_prefix(
+def test_geopackage_rejects_plural_attribute_prefix(
     bundle_root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def use_singular_prefix(data: dict[str, Any]) -> None:
+    def use_plural_prefix(data: dict[str, Any]) -> None:
         semantics = next(c for c in data["containers"] if c["kind"] == "semantics")
-        semantics["attributes"]["b3_azimut"]["column"] = "attribute__b3_azimut"
+        semantics["attributes"]["b3_azimut"]["column"] = "attributes__b3_azimut"
 
-    edit_json(bundle_root, "projections/gpkg.json", use_singular_prefix)
+    edit_json(bundle_root, "projections/gpkg.json", use_plural_prefix)
     monkeypatch.setattr(
         geopackage,
         "load_resource",
         lambda path: json.loads((bundle_root / path).read_text(encoding="utf-8")),
     )
 
-    with pytest.raises(jsonschema.ValidationError, match="attributes__"):
+    with pytest.raises(jsonschema.ValidationError, match="attribute__"):
         validate_bundle(bundle_root / "attribute-specification.json")
-    with pytest.raises(ValueError, match="expected column 'attributes__b3_azimut'"):
+    with pytest.raises(ValueError, match="expected column 'attribute__b3_azimut'"):
         load_geopackage_projection()
 
 
@@ -362,4 +362,4 @@ def test_load_from_package():
         for c in load_geopackage_projection().containers
         if c.selector and c.selector.city_object_type == "Building"
     )
-    assert building.attributes["identificatie"].column == "attributes__identificatie"
+    assert building.attributes["identificatie"].column == "attribute__identificatie"
