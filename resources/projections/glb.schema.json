@@ -1,62 +1,28 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "3DBAG OGC 3D Tiles Projection Schema",
-  "description": "Current Tyler EXT_structural_metadata contract per LoD tileset. Numeric properties are SCALAR with componentType and noData; STRING has no componentType in glTF. Semantic arrays are JSON strings (encoding json), booleans are INT8 0/1. Missing strings use empty strings; empty and null strings cannot be distinguished. Numeric noData sentinels are reserved. All three tilesets include all three val3dity attributes. Float values are rounded half-to-even per semantic precision in float64 before narrowing to FLOAT32. Values outside the declared component range or colliding with noData are invalid.",
+  "title": "3DBAG GLB Projection Schema",
+  "description": "EXT_structural_metadata rules for standalone GLB and GLB inside 3D Tiles.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "format",
-    "tilesets"
+    "class",
+    "properties"
   ],
   "properties": {
     "format": {
-      "const": "ogc3dtiles"
+      "const": "glb"
     },
-    "tilesets": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/definitions/tileset"
-      }
+    "class": {
+      "type": "string",
+      "minLength": 1,
+      "description": "EXT_structural_metadata class name, e.g. 'building'."
+    },
+    "properties": {
+      "$ref": "#/definitions/attribute-map"
     }
   },
   "definitions": {
-    "tileset": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "selector",
-        "class",
-        "properties"
-      ],
-      "properties": {
-        "selector": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "lod"
-          ],
-          "properties": {
-            "lod": {
-              "type": "string",
-              "enum": [
-                "lod12",
-                "lod13",
-                "lod22"
-              ]
-            }
-          }
-        },
-        "class": {
-          "type": "string",
-          "minLength": 1,
-          "description": "EXT_structural_metadata class name, e.g. 'building'."
-        },
-        "properties": {
-          "$ref": "#/definitions/attribute-map"
-        }
-      }
-    },
     "attribute-map": {
       "type": "object",
       "propertyNames": {

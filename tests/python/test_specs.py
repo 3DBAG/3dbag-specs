@@ -9,8 +9,8 @@ import pytest
 from bag3d.specs.projections import geopackage
 from bag3d.specs.projections.cityjson import load_cityjson_projection
 from bag3d.specs.projections.geopackage import load_geopackage_projection
+from bag3d.specs.projections.glb import load_glb_projection
 from bag3d.specs.projections.ifc import load_ifc_projection
-from bag3d.specs.projections.ogc3dtiles import load_ogc3dtiles_projection
 from bag3d.specs.resources import resource_file
 from bag3d.specs.semantic import Attribute, AttributeType, BaseType, load_attributes
 from bag3d.specs.validate_bundle import (
@@ -44,7 +44,7 @@ def test_get_resource_file_path(tmp_path):
         "semantic/attributes",
         "projections/cityjson",
         "projections/gpkg",
-        "projections/ogc3dtiles",
+        "projections/glb",
         "projections/ifc",
     ):
         assert validate_json_file(
@@ -87,10 +87,10 @@ def test_get_resource_file_path(tmp_path):
             bundle_with_edit(
                 lambda bundle_root: edit_json(
                     bundle_root,
-                    "projections/ogc3dtiles.json",
-                    lambda data: data["tilesets"][0]["properties"][
-                        "identificatie"
-                    ].update(encoding="boolean-integer"),
+                    "projections/glb.json",
+                    lambda data: data["properties"]["identificatie"].update(
+                        encoding="boolean-integer"
+                    ),
                 )
             )
         )
@@ -99,21 +99,9 @@ def test_get_resource_file_path(tmp_path):
             bundle_with_edit(
                 lambda bundle_root: edit_json(
                     bundle_root,
-                    "projections/ogc3dtiles.json",
-                    lambda data: data["tilesets"][2]["properties"][
-                        "b3_val3dity_lod22"
-                    ].update(encoding="json"),
-                )
-            )
-        )
-    with pytest.raises(ValueError, match="duplicate selector"):
-        validate_bundle(
-            bundle_with_edit(
-                lambda bundle_root: edit_json(
-                    bundle_root,
-                    "projections/ogc3dtiles.json",
-                    lambda data: data["tilesets"][2]["selector"].update(
-                        lod=data["tilesets"][0]["selector"]["lod"]
+                    "projections/glb.json",
+                    lambda data: data["properties"]["b3_val3dity_lod22"].update(
+                        encoding="json"
                     ),
                 )
             )
@@ -157,10 +145,8 @@ def test_native_array_requires_compatible_component(
     )
     edit_json(
         bundle_root,
-        "projections/ogc3dtiles.json",
-        lambda data: data["tilesets"][0]["properties"][name].update(
-            componentType=component
-        ),
+        "projections/glb.json",
+        lambda data: data["properties"][name].update(componentType=component),
     )
     with pytest.raises(ValueError, match=f"{name}: incompatible array"):
         validate_bundle(bundle_root / "attribute-specification.json")
@@ -252,8 +238,8 @@ def test_float_sentinel_fits_component(
 ) -> None:
     edit_json(
         bundle_root,
-        "projections/ogc3dtiles.json",
-        lambda data: data["tilesets"][0]["properties"]["b3_z_maaiveld"].update(
+        "projections/glb.json",
+        lambda data: data["properties"]["b3_z_maaiveld"].update(
             componentType=component, noData=sentinel
         ),
     )
@@ -309,14 +295,45 @@ def test_attribute_array():
     assert nested.items.items.nullable is False
 
 
-def test_attribute_ogc3dtiles():
-    """The tileset loader exposes the published physical encoding."""
-    projection = load_ogc3dtiles_projection()
-    for tileset in projection.tilesets:
-        prop = tileset.properties["b3_val3dity_lod22"]
-        assert prop.component_type == "INT32"
-        assert prop.shape == "array"
-        assert prop.encoding is None
+def test_attribute_glb():
+    """The GLB loader exposes the class and physical encoding."""
+    projection = load_glb_projection()
+    assert projection.class_name == "building"
+    prop = projection.properties["b3_val3dity_lod22"]
+    assert prop.component_type == "INT32"
+    assert prop.shape == "array"
+    assert prop.encoding is None
+
+
+def test_manifests_can_share_catalogue_and_glb_schema(bundle_root):
+    default_manifest = bundle_root / "attribute-specification.json"
+    alternate_manifest = bundle_root / "alternate.json"
+    shutil.copyfile(default_manifest, alternate_manifest)
+    alternate_projection = "projections/alternate-glb.json"
+    shutil.copyfile(
+        bundle_root / "projections/glb.json", bundle_root / alternate_projection
+    )
+    edit_json(
+        bundle_root,
+        alternate_projection,
+        lambda data: data["properties"].pop("b3_val3dity_lod22"),
+    )
+    edit_json(
+        bundle_root,
+        alternate_manifest.name,
+        lambda data: data["projections"].update(glb=alternate_projection),
+    )
+
+    validate_bundle(default_manifest)
+    validate_bundle(alternate_manifest)
+
+    edit_json(
+        bundle_root,
+        alternate_projection,
+        lambda data: data["properties"].update(unknown={"componentType": "STRING"}),
+    )
+    with pytest.raises(ValueError, match="not in the semantic catalogue"):
+        validate_bundle(alternate_manifest)
 
 
 def test_attribute_ifc():
@@ -356,10 +373,7 @@ def test_ahn6_attributes_are_projected_in_all_formats():
     )
     assert fields <= building.attributes.keys()
 
-    tilesets = load_ogc3dtiles_projection().tilesets
-    assert {tileset.lod for tileset in tilesets} == {"lod12", "lod13", "lod22"}
-    for tileset in tilesets:
-        assert fields <= tileset.properties.keys()
+    assert fields <= load_glb_projection().properties.keys()
 
     assert (
         fields

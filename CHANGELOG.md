@@ -1,5 +1,14 @@
 # Changelog
 
+## Bundle contract 2.0
+
+- The manifest now references a single `glb` projection for standalone GLB and
+  GLB inside 3D Tiles. The projection preserves the published metadata class and
+  properties and removes LoD selectors.
+- Python consumers use `load_glb_projection()` and access `class_name` and
+  `properties` directly. The `ogc3dtiles` module, `Ogc3DTilesProjection`, and
+  `Tileset` have been removed.
+
 
 ## Changes in attributes since specs version 2025.09.03 (previous release)
 

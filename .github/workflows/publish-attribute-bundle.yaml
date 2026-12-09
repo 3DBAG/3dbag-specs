@@ -36,5 +36,5 @@ jobs:
           zip -r "$archive" resources
           gh release create "$GITHUB_REF_NAME" "$archive" \
             --title "Attribute specification contract v${contract_version}" \
-            --notes "Pinned bundle for attribute specification contract v${contract_version}. The archive contains the complete resources directory." \
+            --notes "Pinned bundle for attribute specification contract v${contract_version}. The archive includes the manifest, semantic catalogue, and all projections and schemas. The GLB projection applies to standalone GLB and GLB inside 3D Tiles." \
             --latest=false

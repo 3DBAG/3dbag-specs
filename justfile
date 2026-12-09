@@ -28,5 +28,5 @@ lint:
 
 # Validate specification JSON files and the attribute bundle.
 check:
-    for document in resources/semantic/attributes.json resources/projections/{cityjson,gpkg,ogc3dtiles,ifc}.json; do uv run validate-specs-json --schema "${document%.json}.schema.json" --json "$document"; done
+    for document in resources/semantic/attributes.json resources/projections/{cityjson,gpkg,glb,ifc}.json; do uv run validate-specs-json --schema "${document%.json}.schema.json" --json "$document"; done
     uv run validate-specs-bundle resources/attribute-specification.json
