@@ -73,7 +73,7 @@ years supplied by the source.
 Add the actual input attribute name to the semantic catalogue and each intended
 format container. Projection keys refer to that catalogue; attribute renaming is
 not supported. Use the projection to choose storage types and supported
-encodings. Use the `attributes__` prefix for GeoPackage attribute columns.
+encodings. Use the `attribute__` prefix for GeoPackage attribute columns.
 Validate the changed JSON against its adjacent schema, run
 `uv run validate-specs-bundle resources/attribute-specification.json`, and run
 `uv run pytest`. Migration comparisons are one-off checks, not permanent tests.
@@ -83,7 +83,7 @@ CityJSON and 3D Tiles preserve their previous attribute selection, including
 arrays and native 3D Tiles array properties; GeoPackage stores arrays as JSON
 text. GeoPackage describes Tyler's current
 `building_multisurface_lod0`, three `buildingpart_solid_lod*` layers, `semantics`
-and hierarchy tables. Object and semantic attribute columns use `attributes__`.
+and hierarchy tables. Object and semantic attribute columns use `attribute__`.
 Boolean columns can be declared as `BOOLEAN` or `INTEGER`, with values stored
 as 0 or 1. Floats are REAL, temporal values TEXT, and arrays are JSON TEXT.
 SQLite REAL does not guarantee float32 storage. Addresses are disabled

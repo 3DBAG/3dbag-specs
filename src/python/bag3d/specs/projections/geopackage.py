@@ -38,7 +38,7 @@ class GeoPackageProjection:
 
 def attribute_column_name(name: str, entry: Mapping[str, object]) -> str:
     """Resolve and validate the physical column for a semantic attribute."""
-    expected = f"attributes__{name}"
+    expected = f"attribute__{name}"
     if entry.get("column", expected) != expected:
         raise ValueError(f"gpkg {name}: expected column {expected!r}")
     return expected
