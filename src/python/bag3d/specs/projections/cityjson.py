@@ -12,6 +12,7 @@ class CityJSONAttribute:
     property: str
     type: str
     encoding: str | None = None
+    lods: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,7 @@ def _containers(data: dict) -> Mapping[str, Mapping[str, CityJSONAttribute]]:
                         entry.get("property", name),
                         entry["type"],
                         entry.get("encoding"),
+                        lods=tuple(entry["lods"]) if "lods" in entry else None,
                     )
                     for name, entry in container["attributes"].items()
                 }

@@ -38,7 +38,22 @@
         ]
       },
       "additionalProperties": {
-        "$ref": "#/definitions/container"
+        "allOf": [
+          {
+            "$ref": "#/definitions/container"
+          },
+          {
+            "properties": {
+              "attributes": {
+                "additionalProperties": {
+                  "properties": {
+                    "lods": false
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "semanticSurfaces": {
@@ -111,6 +126,16 @@
             "json"
           ],
           "description": "Reserved for compatibility; CityJSON arrays use native JSON arrays."
+        },
+        "lods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          },
+          "description": "Geometry lod strings where this semantic-surface attribute is projected. Omit to project it at every LoD."
         }
       }
     }

@@ -166,6 +166,33 @@ def test_native_array_requires_compatible_component(
         validate_bundle(bundle_root / "attribute-specification.json")
 
 
+@pytest.mark.parametrize("lods", [[], ["2.2", "2.2"], [2.2], ["lod22"]])
+def test_cityjson_surface_lods_require_unique_lod_strings(
+    bundle_root: Path, lods: list[str | float]
+) -> None:
+    edit_json(
+        bundle_root,
+        "projections/cityjson.json",
+        lambda data: data["semanticSurfaces"]["RoofSurface"]["attributes"][
+            "b3_azimut"
+        ].update(lods=lods),
+    )
+    with pytest.raises(jsonschema.ValidationError):
+        validate_bundle(bundle_root / "attribute-specification.json")
+
+
+def test_cityjson_object_attributes_reject_lods(bundle_root: Path) -> None:
+    edit_json(
+        bundle_root,
+        "projections/cityjson.json",
+        lambda data: data["objects"]["Building"]["attributes"]["identificatie"].update(
+            lods=["2.2"]
+        ),
+    )
+    with pytest.raises(jsonschema.ValidationError):
+        validate_bundle(bundle_root / "attribute-specification.json")
+
+
 def test_geopackage_omitted_columns_use_attribute_prefix(
     bundle_root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -349,6 +376,18 @@ def test_building_height_is_an_object_attribute():
     assert "b3_h_gebouw" in cityjson.objects["Building"]
     assert "b3_z_max" in cityjson.semantic_surfaces["RoofSurface"]
     assert "b3_h_gebouw" not in cityjson.semantic_surfaces["RoofSurface"]
+
+
+def test_cityjson_roof_orientation_applies_to_lod22():
+    projection = load_cityjson_projection()
+    roof = projection.semantic_surfaces["RoofSurface"]
+    attributes = load_attributes()
+    for name in ("b3_azimut", "b3_hellingshoek"):
+        assert roof[name].lods == ("2.2",)
+        assert attributes[name].nullable
+
+    assert roof["b3_z_max"].lods is None
+    assert projection.objects["Building"]["identificatie"].lods is None
 
 
 def test_load_from_package():

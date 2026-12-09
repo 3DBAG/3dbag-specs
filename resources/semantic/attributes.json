@@ -1,8 +1,8 @@
 {
   "b3_azimut": {
     "description": {
-      "nl": "Azimut van dakdeel. Beschikbaar voor de LoD 2.2 dakdelen in de GPKG 2D lagen.",
-      "en": "Azimuth of roofpart. Available for the LoD 2.2 roofparts in GPKG 2D layers."
+      "nl": "Azimut van het dakdeel. Beschikbaar voor LoD 2.2-dakdelen in CityJSON en de 2D-lagen van GeoPackage.",
+      "en": "Azimuth of the roof part. Available for LoD 2.2 roof parts in CityJSON and the GeoPackage 2D layers."
     },
     "semanticType": "angle",
     "source": "roofer",
@@ -168,8 +168,8 @@
   },
   "b3_hellingshoek": {
     "description": {
-      "nl": "Hellingshoek van dakdeel. Beschikbaar voor de LoD 2.2 dakdelen in de GPKG 2D lagen",
-      "en": "Slope of roofpart. Available for the LoD 2.2 roofparts in GPKG 2D layers."
+      "nl": "Hellingshoek van het dakdeel. Beschikbaar voor LoD 2.2-dakdelen in CityJSON en de 2D-lagen van GeoPackage.",
+      "en": "Slope of the roof part. Available for LoD 2.2 roof parts in CityJSON and the GeoPackage 2D layers."
     },
     "semanticType": "angle",
     "source": "roofer",
