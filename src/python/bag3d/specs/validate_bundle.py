@@ -286,8 +286,6 @@ def _compatible_glb(name: str, entry: dict[str, Any], semantic: dict[str, Any]) 
                 raise ValueError(f"glb {name}: noData is outside {component} storage")
         elif component == "STRING" and not isinstance(no_data, str):
             raise ValueError(f"glb {name}: STRING noData must be text")
-        elif component == "BOOLEAN" and not isinstance(no_data, bool):
-            raise ValueError(f"glb {name}: BOOLEAN noData must be boolean")
     if "nullEncoding" in entry and component != "STRING":
         raise ValueError(f"glb {name}: nullEncoding is only supported for STRING")
 

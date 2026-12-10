@@ -13,7 +13,7 @@ class MetadataProperty:
     component_type: str
     shape: str
     encoding: str | None
-    no_data: int | float | str | bool | None
+    no_data: int | float | str | None
     null_encoding: str | None
 
 

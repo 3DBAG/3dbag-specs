@@ -106,6 +106,44 @@ def test_get_resource_file_path(tmp_path):
                 )
             )
         )
+    with pytest.raises(jsonschema.ValidationError, match="does not match"):
+        validate_bundle(
+            bundle_with_edit(
+                lambda bundle_root: edit_json(
+                    bundle_root,
+                    "projections/glb.json",
+                    lambda data: data.update({"class": "3d-class"}),
+                )
+            )
+        )
+    with pytest.raises(jsonschema.ValidationError, match="does not match"):
+        validate_bundle(
+            bundle_with_edit(
+                lambda bundle_root: edit_json(
+                    bundle_root,
+                    "projections/glb.json",
+                    lambda data: data["properties"].update(
+                        {"bad-name": {"componentType": "STRING"}}
+                    ),
+                )
+            )
+        )
+    for marker in (True, 1, "missing"):
+        with pytest.raises(jsonschema.ValidationError, match="noData|False schema"):
+            validate_bundle(
+                bundle_with_edit(
+                    lambda bundle_root, marker=marker: edit_json(
+                        bundle_root,
+                        "projections/glb.json",
+                        lambda data: data["properties"].update(
+                            b3_bevat_overbouw={
+                                "componentType": "BOOLEAN",
+                                "noData": marker,
+                            }
+                        ),
+                    )
+                )
+            )
     with pytest.raises(ValueError, match="structural column"):
         validate_bundle(
             bundle_with_edit(

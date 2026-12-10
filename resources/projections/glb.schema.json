@@ -14,19 +14,21 @@
       "const": "glb"
     },
     "class": {
-      "type": "string",
-      "minLength": 1,
-      "description": "EXT_structural_metadata class name, e.g. 'building'."
+      "$ref": "#/definitions/metadata-id"
     },
     "properties": {
       "$ref": "#/definitions/attribute-map"
     }
   },
   "definitions": {
+    "metadata-id": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])"
+    },
     "attribute-map": {
       "type": "object",
       "propertyNames": {
-        "minLength": 1
+        "$ref": "#/definitions/metadata-id"
       },
       "additionalProperties": {
         "$ref": "#/definitions/attribute-entry"
@@ -40,8 +42,9 @@
       ],
       "properties": {
         "property": {
-          "type": "string",
-          "minLength": 1,
+          "allOf": [
+            {"$ref": "#/definitions/metadata-id"}
+          ],
           "description": "Property name. Defaults to the semantic attribute name when absent."
         },
         "componentType": {
@@ -79,14 +82,23 @@
         "noData": {
           "type": [
             "number",
-            "string",
-            "boolean"
+            "string"
           ]
         },
         "nullEncoding": {
           "enum": [
             "empty-string"
           ]
+        }
+      },
+      "if": {
+        "properties": {
+          "componentType": {"const": "BOOLEAN"}
+        }
+      },
+      "then": {
+        "properties": {
+          "noData": false
         }
       }
     }
