@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Renamed `b3_woningtypering` to `b3_gebouwpositie`. Residential buildings use `vrijstaand`, `twee-onder-een-kap`, `hoek` or `rij` to describe their position.
+- Renamed `b3_woningtypering` to `b3_gebouwpositie`. Residential buildings use `vrijstaand`, `twee-onder-een-kap`, `hoek` or `tussen` to describe their position.
 - Added `b3_aantal_vbo` for the number of residential BAG units linked to the building. Values greater than one identify buildings with multiple dwellings.
 
 

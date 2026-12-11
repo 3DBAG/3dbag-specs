@@ -178,7 +178,7 @@
         "nl": "Pand met één buur die zelf minstens twee buren heeft.",
         "en": "Building with one neighbor that itself has at least two neighbors."
       },
-      "rij": {
+      "tussen": {
         "nl": "Pand met minstens twee buren.",
         "en": "Building with at least two neighbors."
       },
