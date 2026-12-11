@@ -94,6 +94,14 @@ SQLite REAL does not guarantee float32 storage. Addresses are disabled
 by the pipeline's exporter options, so there is no address container in this
 projection. The schema supports the exporter's `addresses` table when enabled.
 
+The `cjconvert` alpha7 GeoPackage uses an integer `geometry_id` on each feature
+layer. BuildingPart rows link to `semantics` on `geometry_id`. Their `geom` can
+be SQL NULL when the semantic surfaces represent the entire solid. LoD 0
+Building rows carry their footprint in `geom` and have no corresponding
+semantic surfaces. The `semantics` table stores nullable integer `solid_ix`,
+`shell_ix` and `surface_ix` columns alongside `primitive_ix` to preserve the
+original position of each surface.
+
 The former GeoPackage-only derived attributes `b3_dd_id`, `b3_pand_deel_id` and
 `labels` stay in the semantic catalogue but are not emitted by the current
 exporter. BuildingPart identity and surface assignment are represented by
