@@ -44,6 +44,9 @@
     "3DBAG_attributes": {
       "appliesTo": "IfcBuilding",
       "attributes": {
+        "b3_aantal_vbo": {
+          "valueType": "IFCINTEGER"
+        },
         "b3_bag_bag_overlap": {
           "valueType": "IFCREAL"
         },
@@ -57,6 +60,9 @@
           "valueType": "IFCLABEL"
         },
         "b3_extrusie": {
+          "valueType": "IFCLABEL"
+        },
+        "b3_gebouwpositie": {
           "valueType": "IFCLABEL"
         },
         "b3_h_gebouw": {
@@ -178,9 +184,6 @@
         },
         "b3_volume_lod22": {
           "valueType": "IFCREAL"
-        },
-        "b3_woningtypering": {
-          "valueType": "IFCLABEL"
         },
         "b3_z_dak_50p": {
           "valueType": "IFCREAL"

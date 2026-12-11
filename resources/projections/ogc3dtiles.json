@@ -7,6 +7,10 @@
       },
       "class": "building",
       "properties": {
+        "b3_aantal_vbo": {
+          "componentType": "INT32",
+          "shape": "scalar"
+        },
         "b3_bevat_overbouw": {
           "componentType": "INT8",
           "shape": "scalar",
@@ -24,6 +28,11 @@
           "nullEncoding": "empty-string"
         },
         "b3_extrusie": {
+          "componentType": "STRING",
+          "shape": "scalar",
+          "nullEncoding": "empty-string"
+        },
+        "b3_gebouwpositie": {
           "componentType": "STRING",
           "shape": "scalar",
           "nullEncoding": "empty-string"
@@ -225,11 +234,6 @@
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
-        },
-        "b3_woningtypering": {
-          "componentType": "STRING",
-          "shape": "scalar",
-          "nullEncoding": "empty-string"
         },
         "b3_z_maaiveld": {
           "componentType": "FLOAT32",
@@ -264,6 +268,10 @@
       },
       "class": "building",
       "properties": {
+        "b3_aantal_vbo": {
+          "componentType": "INT32",
+          "shape": "scalar"
+        },
         "b3_bevat_overbouw": {
           "componentType": "INT8",
           "shape": "scalar",
@@ -281,6 +289,11 @@
           "nullEncoding": "empty-string"
         },
         "b3_extrusie": {
+          "componentType": "STRING",
+          "shape": "scalar",
+          "nullEncoding": "empty-string"
+        },
+        "b3_gebouwpositie": {
           "componentType": "STRING",
           "shape": "scalar",
           "nullEncoding": "empty-string"
@@ -482,11 +495,6 @@
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
-        },
-        "b3_woningtypering": {
-          "componentType": "STRING",
-          "shape": "scalar",
-          "nullEncoding": "empty-string"
         },
         "b3_z_maaiveld": {
           "componentType": "FLOAT32",
@@ -521,6 +529,10 @@
       },
       "class": "building",
       "properties": {
+        "b3_aantal_vbo": {
+          "componentType": "INT32",
+          "shape": "scalar"
+        },
         "b3_bevat_overbouw": {
           "componentType": "INT8",
           "shape": "scalar",
@@ -538,6 +550,11 @@
           "nullEncoding": "empty-string"
         },
         "b3_extrusie": {
+          "componentType": "STRING",
+          "shape": "scalar",
+          "nullEncoding": "empty-string"
+        },
+        "b3_gebouwpositie": {
           "componentType": "STRING",
           "shape": "scalar",
           "nullEncoding": "empty-string"
@@ -739,11 +756,6 @@
           "componentType": "FLOAT32",
           "shape": "scalar",
           "noData": 3.4028234663852886e+38
-        },
-        "b3_woningtypering": {
-          "componentType": "STRING",
-          "shape": "scalar",
-          "nullEncoding": "empty-string"
         },
         "b3_z_maaiveld": {
           "componentType": "FLOAT32",

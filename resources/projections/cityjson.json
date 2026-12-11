@@ -3,6 +3,9 @@
   "objects": {
     "Building": {
       "attributes": {
+        "b3_aantal_vbo": {
+          "type": "number"
+        },
         "b3_bag_bag_overlap": {
           "type": "number"
         },
@@ -16,6 +19,9 @@
           "type": "string"
         },
         "b3_extrusie": {
+          "type": "string"
+        },
+        "b3_gebouwpositie": {
           "type": "string"
         },
         "b3_h_gebouw": {
@@ -137,9 +143,6 @@
         },
         "b3_volume_lod22": {
           "type": "number"
-        },
-        "b3_woningtypering": {
-          "type": "string"
         },
         "b3_z_dak_50p": {
           "type": "number"
