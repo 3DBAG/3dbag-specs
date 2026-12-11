@@ -12,6 +12,7 @@
       "structuralColumns": [
         "id",
         "cityobject_id",
+        "geometry_id",
         "cityobject_type",
         "geometry_type",
         "lod",
@@ -310,6 +311,7 @@
       "structuralColumns": [
         "id",
         "cityobject_id",
+        "geometry_id",
         "cityobject_type",
         "geometry_type",
         "lod",
@@ -328,6 +330,7 @@
       "structuralColumns": [
         "id",
         "cityobject_id",
+        "geometry_id",
         "cityobject_type",
         "geometry_type",
         "lod",
@@ -346,6 +349,7 @@
       "structuralColumns": [
         "id",
         "cityobject_id",
+        "geometry_id",
         "cityobject_type",
         "geometry_type",
         "lod",
@@ -362,6 +366,9 @@
         "geometry_id",
         "semantic_id",
         "primitive_ix",
+        "solid_ix",
+        "shell_ix",
+        "surface_ix",
         "geometry_type",
         "geometry_lod",
         "semantic_type",
