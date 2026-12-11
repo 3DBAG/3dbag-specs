@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "3DBAG GLB Projection Schema",
+  "description": "EXT_structural_metadata rules for standalone GLB and GLB inside 3D Tiles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "class",
+    "properties"
+  ],
+  "properties": {
+    "format": {
+      "const": "glb"
+    },
+    "class": {
+      "$ref": "#/definitions/metadata-id"
+    },
+    "properties": {
+      "$ref": "#/definitions/attribute-map"
+    }
+  },
+  "definitions": {
+    "metadata-id": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])"
+    },
+    "attribute-map": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/metadata-id"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/attribute-entry"
+      }
+    },
+    "attribute-entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "componentType"
+      ],
+      "properties": {
+        "property": {
+          "allOf": [
+            {"$ref": "#/definitions/metadata-id"}
+          ],
+          "description": "Property name. Defaults to the semantic attribute name when absent."
+        },
+        "componentType": {
+          "type": "string",
+          "enum": [
+            "INT8",
+            "INT16",
+            "INT32",
+            "INT64",
+            "UINT8",
+            "UINT16",
+            "UINT32",
+            "UINT64",
+            "FLOAT32",
+            "FLOAT64",
+            "STRING",
+            "BOOLEAN"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "scalar",
+            "array"
+          ],
+          "default": "scalar",
+          "description": "'array' for semantic arrays represented natively; componentType then describes the items. STRING plus encoding 'json' represents arrays unsupported by the metadata shape."
+        },
+        "encoding": {
+          "enum": [
+            "json",
+            "boolean-integer"
+          ]
+        },
+        "noData": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "nullEncoding": {
+          "enum": [
+            "empty-string"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "componentType": {"const": "BOOLEAN"}
+        }
+      },
+      "then": {
+        "properties": {
+          "noData": false
+        }
+      }
+    }
+  }
+}

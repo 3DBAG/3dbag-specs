@@ -18,7 +18,7 @@ from bag3d.specs.semantic import load_attributes
 from bag3d.specs.projections.cityjson import load_cityjson_projection
 from bag3d.specs.projections.geopackage import load_geopackage_projection
 from bag3d.specs.projections.ifc import load_ifc_projection
-from bag3d.specs.projections.ogc3dtiles import load_ogc3dtiles_projection
+from bag3d.specs.projections.glb import load_glb_projection
 
 attributes = load_attributes()
 cityjson = load_cityjson_projection()
@@ -27,7 +27,7 @@ assert attributes["identificatie"].nullable is False
 assert identifier.property == "identificatie"
 
 geopackage = load_geopackage_projection()
-tilesets = load_ogc3dtiles_projection().tilesets
+glb = load_glb_projection()
 ```
 
 Loaders return frozen models with read-only mappings. Use the defining modules
@@ -38,7 +38,7 @@ combined domain model and its physical type conversion helpers.
 
 - `resources/attribute-specification.json` is the versioned entry point. Its relative URI references name the semantic catalogue and available projections.
 - `resources/semantic/attributes.json` and its `.schema.json` define semantic attributes.
-- `resources/projections/{cityjson,gpkg,ogc3dtiles,ifc}.json` and their `.schema.json` define the four format projections.
+- `resources/projections/{cityjson,gpkg,glb,ifc}.json` and their `.schema.json` define the four format projections.
 - `bag3d.specs.resources.resource_file("semantic/attributes.json")` locates a
   packaged resource; paths are relative to the resource root.
 
@@ -57,6 +57,25 @@ The bundle validator resolves the manifest references, validates every document
 schema, then checks cross-file names, storage compatibility, physical-name and
 selector uniqueness, structural conflicts, temporal formats and categorical
 keys. Sorting recursively sorts object keys and preserves array order.
+
+## GLB projection
+
+Bundle contract 2.0 uses `projections.glb` in the manifest in place of
+`projections.ogc3dtiles`. The referenced document has top-level `format: "glb"`,
+`class`, and `properties` fields. The same rules apply to standalone GLB and
+GLB inside 3D Tiles. Export options select geometry LoDs.
+
+To use different metadata rules for a product, create another manifest in the
+bundle and point its `projections.glb` reference at the alternate document.
+Both manifests can reference the same catalogue and other projections. The
+bundle validator uses `projections/glb.schema.json` for every GLB document
+relative to the manifest directory.
+
+Python consumers migrate from
+`bag3d.specs.projections.ogc3dtiles.load_ogc3dtiles_projection()` and its
+`tilesets` collection to `bag3d.specs.projections.glb.load_glb_projection()`.
+The loader resolves the packaged manifest and returns a `GlbProjection` with
+`class_name` and `properties`.
 
 ## Updating the specification
 
@@ -83,7 +102,7 @@ strings. The loader exposes it as a tuple, with `None` meaning the attribute
 applies at every LoD. On `RoofSurface`, `b3_azimut` and `b3_hellingshoek`
 apply only at LoD `2.2`.
 
-All three 3D Tiles tilesets include `b3_val3dity_lod22`. Val3dity arrays use
+The GLB projection includes `b3_val3dity_lod22`. Val3dity arrays use
 native CityJSON arrays and native 3D Tiles array properties; GeoPackage stores
 arrays as JSON text. GeoPackage describes Tyler's current
 `building_multisurface_lod0`, three `buildingpart_solid_lod*` layers, `semantics`

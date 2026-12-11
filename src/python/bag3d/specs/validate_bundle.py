@@ -12,8 +12,8 @@ import jsonschema
 from bag3d.specs.projections.geopackage import attribute_column_name
 from bag3d.specs.validate_json import read_json, validate_semantic_rules
 
-CONTRACT_VERSION = "1.0"
-PROJECTIONS = {"cityjson", "gpkg", "ogc3dtiles", "ifc"}
+CONTRACT_VERSION = "2.0"
+PROJECTIONS = {"cityjson", "gpkg", "glb", "ifc"}
 INTEGER_COMPONENTS = {
     "INT8": (-(2**7), 2**7 - 1),
     "UINT8": (0, 2**8 - 1),
@@ -198,16 +198,14 @@ def _compatible_gpkg(
         raise ValueError(f"gpkg {name}: encoding is only supported for arrays")
 
 
-def _compatible_tiles(
-    name: str, entry: dict[str, Any], semantic: dict[str, Any]
-) -> None:
+def _compatible_glb(name: str, entry: dict[str, Any], semantic: dict[str, Any]) -> None:
     value = semantic[name]
     value_type = value["type"]
     component = entry["componentType"]
     shape = entry.get("shape", "scalar")
     encoding = entry.get("encoding")
     if entry.get("property", name) != name:
-        raise ValueError(f"ogc3dtiles {name}: attribute renaming is not supported")
+        raise ValueError(f"glb {name}: attribute renaming is not supported")
     if value_type == "array":
         item_type = value["items"]["type"]
         native = shape == "array" and (
@@ -236,49 +234,37 @@ def _compatible_tiles(
         )
         json_text = shape == "scalar" and component == "STRING" and encoding == "json"
         if not native and not json_text:
-            raise ValueError(
-                f"ogc3dtiles {name}: incompatible array shape or component type"
-            )
+            raise ValueError(f"glb {name}: incompatible array shape or component type")
         if shape == "array" and "noData" in entry:
             raise ValueError(
-                f"ogc3dtiles {name}: array properties cannot declare scalar noData"
+                f"glb {name}: array properties cannot declare scalar noData"
             )
         if json_text and "nullEncoding" in entry:
-            raise ValueError(
-                f"ogc3dtiles {name}: JSON text arrays cannot use nullEncoding"
-            )
+            raise ValueError(f"glb {name}: JSON text arrays cannot use nullEncoding")
     elif shape != "scalar":
-        raise ValueError(
-            f"ogc3dtiles {name}: scalar semantic values require scalar shape"
-        )
+        raise ValueError(f"glb {name}: scalar semantic values require scalar shape")
     elif value_type == "int" and component not in INTEGER_COMPONENTS:
-        raise ValueError(
-            f"ogc3dtiles {name}: integer requires integer component storage"
-        )
+        raise ValueError(f"glb {name}: integer requires integer component storage")
     elif value_type == "float" and component not in FLOAT_COMPONENTS:
-        raise ValueError(
-            f"ogc3dtiles {name}: float requires FLOAT32 or FLOAT64 storage"
-        )
+        raise ValueError(f"glb {name}: float requires FLOAT32 or FLOAT64 storage")
     elif value_type == "bool" and not (
         component == "BOOLEAN"
         or (component in INTEGER_COMPONENTS and encoding == "boolean-integer")
     ):
         raise ValueError(
-            f"ogc3dtiles {name}: boolean requires BOOLEAN or integer boolean encoding"
+            f"glb {name}: boolean requires BOOLEAN or integer boolean encoding"
         )
     elif value_type in {"string", "date", "datetime"} and component != "STRING":
-        raise ValueError(
-            f"ogc3dtiles {name}: text semantic values require STRING storage"
-        )
+        raise ValueError(f"glb {name}: text semantic values require STRING storage")
     if value_type != "array":
         if value_type == "bool" and component in INTEGER_COMPONENTS:
             if encoding != "boolean-integer":
                 raise ValueError(
-                    f"ogc3dtiles {name}: integer booleans require boolean-integer encoding"
+                    f"glb {name}: integer booleans require boolean-integer encoding"
                 )
         elif encoding is not None:
             raise ValueError(
-                f"ogc3dtiles {name}: encoding is not supported for this scalar value"
+                f"glb {name}: encoding is not supported for this scalar value"
             )
     no_data = entry.get("noData")
     if "noData" in entry:
@@ -289,9 +275,7 @@ def _compatible_tiles(
                 or not isinstance(no_data, int)
                 or not bounds[0] <= no_data <= bounds[1]
             ):
-                raise ValueError(
-                    f"ogc3dtiles {name}: noData is outside {component} storage"
-                )
+                raise ValueError(f"glb {name}: noData is outside {component} storage")
         elif component in FLOAT_COMPONENTS:
             limit = FLOAT_COMPONENTS[component]
             if (
@@ -299,17 +283,11 @@ def _compatible_tiles(
                 or not isinstance(no_data, (float, int))
                 or not -limit <= no_data <= limit
             ):
-                raise ValueError(
-                    f"ogc3dtiles {name}: noData is outside {component} storage"
-                )
+                raise ValueError(f"glb {name}: noData is outside {component} storage")
         elif component == "STRING" and not isinstance(no_data, str):
-            raise ValueError(f"ogc3dtiles {name}: STRING noData must be text")
-        elif component == "BOOLEAN" and not isinstance(no_data, bool):
-            raise ValueError(f"ogc3dtiles {name}: BOOLEAN noData must be boolean")
+            raise ValueError(f"glb {name}: STRING noData must be text")
     if "nullEncoding" in entry and component != "STRING":
-        raise ValueError(
-            f"ogc3dtiles {name}: nullEncoding is only supported for STRING"
-        )
+        raise ValueError(f"glb {name}: nullEncoding is only supported for STRING")
 
 
 def _compatible_ifc(name: str, entry: dict[str, Any], semantic: dict[str, Any]) -> None:
@@ -353,8 +331,7 @@ def _check_references(
                 continue
             check_map(property_set["attributes"], f"ifc propertySets.{name}")
     else:
-        for index, tileset in enumerate(projection["tilesets"]):
-            check_map(tileset["properties"], f"ogc3dtiles tilesets[{index}]")
+        check_map(projection["properties"], "glb properties")
 
 
 def _validate_cityjson(projection: dict[str, Any], semantic: dict[str, Any]) -> None:
@@ -419,22 +396,9 @@ def _validate_gpkg(projection: dict[str, Any], semantic: dict[str, Any]) -> None
         raise ValueError("gpkg: duplicate generated or structural table name")
 
 
-def _validate_tiles(projection: dict[str, Any], semantic: dict[str, Any]) -> None:
-    selectors: set[str] = set()
-    for tileset in projection["tilesets"]:
-        lod = tileset["selector"]["lod"]
-        if lod in selectors:
-            raise ValueError(f"ogc3dtiles: duplicate selector lod {lod!r}")
-        selectors.add(lod)
-        physical_names: set[str] = set()
-        for name, entry in tileset["properties"].items():
-            _compatible_tiles(name, entry, semantic)
-            physical = entry.get("property", name)
-            if physical in physical_names:
-                raise ValueError(
-                    f"ogc3dtiles {lod}: duplicate physical property {physical!r}"
-                )
-            physical_names.add(physical)
+def _validate_glb(projection: dict[str, Any], semantic: dict[str, Any]) -> None:
+    for name, entry in projection["properties"].items():
+        _compatible_glb(name, entry, semantic)
 
 
 def _validate_ifc(projection: dict[str, Any], semantic: dict[str, Any]) -> None:
@@ -482,7 +446,11 @@ def validate_bundle(manifest_path: Path) -> None:
                 f"manifest {kind} reference escapes its bundle: {reference!r}"
             )
         document_path = manifest_path.parent / relative_path
-        schema_path = document_path.with_name(f"{document_path.stem}.schema.json")
+        schema_path = (
+            manifest_path.parent / "projections/glb.schema.json"
+            if kind == "glb"
+            else document_path.with_name(f"{document_path.stem}.schema.json")
+        )
         documents[kind] = _validate_schema(schema_path, document_path)
 
     semantic = documents["semantic"]
@@ -492,7 +460,7 @@ def validate_bundle(manifest_path: Path) -> None:
         _check_references(semantic, projection, format_name)
     _validate_cityjson(documents["cityjson"], semantic)
     _validate_gpkg(documents["gpkg"], semantic)
-    _validate_tiles(documents["ogc3dtiles"], semantic)
+    _validate_glb(documents["glb"], semantic)
     _validate_ifc(documents["ifc"], semantic)
 
 
