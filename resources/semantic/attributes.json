@@ -1,4 +1,18 @@
 {
+  "b3_aantal_vbo": {
+    "description": {
+      "nl": "Aantal unieke actuele, bestaande BAG-verblijfsobjecten met woonfunctie en een ingevulde status die aan het pand zijn gekoppeld. Nul betekent dat er geen woonverblijfsobjecten zijn gekoppeld. Een waarde groter dan één duidt op een pand met meerdere woningen.",
+      "en": "Number of distinct current, existing BAG units linked to the building with residential use and a populated status. Zero means no residential units are linked. A value greater than one identifies a building with multiple dwellings."
+    },
+    "semanticType": "count",
+    "source": "bag_building_type",
+    "type": "int",
+    "scale": {
+      "nl": "ratio",
+      "en": "ratio"
+    },
+    "nullable": false
+  },
   "b3_azimut": {
     "description": {
       "nl": "Azimut van het dakdeel. Beschikbaar voor LoD 2.2-dakdelen in CityJSON en de 2D-lagen van GeoPackage.",
@@ -146,6 +160,38 @@
       }
     },
     "nullable": false
+  },
+  "b3_gebouwpositie": {
+    "description": {
+      "nl": "Ligging van het BAG-pand ten opzichte van aangrenzende woonpanden, bepaald op basis van de 2D-pandcontouren. De positie wordt bepaald voor panden met minstens één woonverblijfsobject. Voor overige panden is de waarde null.",
+      "en": "Position of the BAG building relative to neighboring residential buildings, based on their 2D footprints. A position is assigned to buildings with at least one residential unit. The value is null for other buildings."
+    },
+    "semanticType": "category",
+    "source": "bag_building_type",
+    "type": "string",
+    "scale": {
+      "nl": "nominaal",
+      "en": "nominal"
+    },
+    "values": {
+      "hoek": {
+        "nl": "Pand met één buur die zelf minstens twee buren heeft.",
+        "en": "Building with one neighbor that itself has at least two neighbors."
+      },
+      "rij": {
+        "nl": "Pand met minstens twee buren.",
+        "en": "Building with at least two neighbors."
+      },
+      "twee-onder-een-kap": {
+        "nl": "Pand met één buur die zelf ook precies één buur heeft.",
+        "en": "Building with one neighbor that itself has exactly one neighbor."
+      },
+      "vrijstaand": {
+        "nl": "Pand zonder buren.",
+        "en": "Building with no neighbors."
+      }
+    },
+    "nullable": true
   },
   "b3_h_gebouw": {
     "description": {
@@ -987,46 +1033,6 @@
     "scale": {
       "nl": "ratio",
       "en": "ratio"
-    },
-    "nullable": true
-  },
-  "b3_woningtypering": {
-    "description": {
-      "nl": "Woningtype van het pand, bepaald op basis van het aantal BAG-verblijfsobjecten met woonfunctie en de ligging van het pand ten opzichte van andere panden. De waarde is null als er geen woningtype is toegekend.",
-      "en": "Dwelling type of the building, derived from the number of BAG units with residential use and the spatial relationship to other buildings. The value is null when no dwelling type is assigned."
-    },
-    "semanticType": "category",
-    "source": "bag_building_type",
-    "type": "string",
-    "scale": {
-      "nl": "nominaal",
-      "en": "nominal"
-    },
-    "values": {
-      "appartement": {
-        "nl": "Pand met meerdere verblijfsobjecten met woonfunctie.",
-        "en": "Building with multiple units with residential use."
-      },
-      "hoekwoning": {
-        "nl": "Rijwoning waarvan de pandgeometrie precies één ander pand raakt of overlapt.",
-        "en": "End-terrace dwelling whose building footprint touches or overlaps exactly one other building."
-      },
-      "rijwoning": {
-        "nl": "Woning in een cluster van meer dan twee panden waarvan de pandgeometrie geen ander pand raakt of overlapt.",
-        "en": "Terraced dwelling in a cluster of more than two buildings whose footprint touches or overlaps no other building."
-      },
-      "tussenwoning/geschakeld": {
-        "nl": "Rijwoning waarvan de pandgeometrie twee of meer andere panden raakt of overlapt.",
-        "en": "Mid-terrace or linked dwelling whose building footprint touches or overlaps two or more other buildings."
-      },
-      "twee-onder-een-kap": {
-        "nl": "Woning in een cluster van twee panden.",
-        "en": "Semi-detached dwelling in a cluster of two buildings."
-      },
-      "vrijstaande woning": {
-        "nl": "Woning in een cluster van één pand.",
-        "en": "Detached dwelling in a cluster of one building."
-      }
     },
     "nullable": true
   },

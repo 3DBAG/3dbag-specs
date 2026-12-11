@@ -19,6 +19,10 @@
         "geom"
       ],
       "attributes": {
+        "b3_aantal_vbo": {
+          "column": "attribute__b3_aantal_vbo",
+          "type": "INTEGER"
+        },
         "b3_bag_bag_overlap": {
           "column": "attribute__b3_bag_bag_overlap",
           "type": "REAL"
@@ -37,6 +41,10 @@
         },
         "b3_extrusie": {
           "column": "attribute__b3_extrusie",
+          "type": "TEXT"
+        },
+        "b3_gebouwpositie": {
+          "column": "attribute__b3_gebouwpositie",
           "type": "TEXT"
         },
         "b3_h_gebouw": {
@@ -201,10 +209,6 @@
         "b3_volume_lod22": {
           "column": "attribute__b3_volume_lod22",
           "type": "REAL"
-        },
-        "b3_woningtypering": {
-          "column": "attribute__b3_woningtypering",
-          "type": "TEXT"
         },
         "b3_z_dak_50p": {
           "column": "attribute__b3_z_dak_50p",
