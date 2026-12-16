@@ -1095,8 +1095,8 @@
   },
   "b3_z_maaiveld": {
     "description": {
-      "nl": "Elevatie boven zeeniveau (NAP) op het maaiveldniveau van het pand. Berekend als het 5e percentiel van de maaiveldpunten gevonden binnen een radius van 4 meter van het pand.",
-      "en": "Elevation above sea level (Amsterdam Ordnance Datum) at the ground level of the building. Calculated as the 5th percentile of the ground points found within a 4 meter radius of the building."
+      "nl": "Elevatie boven zeeniveau (NAP) op het maaiveldniveau van het pand. Berekend als het 5e percentiel van de maaiveldpunten gevonden binnen een radius van 4 meter van het pand. Deze waarde is null als Roofer de extrusie overslaat wegens een ontbrekende maaiveldhoogte.",
+      "en": "Elevation above sea level (Amsterdam Ordnance Datum) at the ground level of the building. Calculated as the 5th percentile of the ground points found within a 4 meter radius of the building. This value is null when Roofer skips extrusion because ground elevation is unavailable."
     },
     "semanticType": "elevation",
     "source": "roofer",
@@ -1109,7 +1109,7 @@
       "nl": "ratio",
       "en": "ratio"
     },
-    "nullable": false
+    "nullable": true
   },
   "b3_z_max": {
     "description": {
