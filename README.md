@@ -103,10 +103,11 @@ semantic surfaces. The `semantics` table stores nullable integer `solid_ix`,
 original position of each surface.
 
 The former GeoPackage-only derived attributes `b3_dd_id`, `b3_pand_deel_id` and
-`labels` stay in the semantic catalogue but are not emitted by the current
-exporter. BuildingPart identity and surface assignment are represented by
-structural columns and hierarchy tables. Schema mismatches in existing products
-are reported by validators; this migration does not change producer output.
+`labels` were removed from the semantic catalogue because the current exporter
+no longer emits them. BuildingPart identity and surface assignment are
+represented by structural columns and hierarchy tables. Schema mismatches in
+existing products are reported by validators; this migration does not change
+producer output.
 OBJ remains geometry-only and has no attribute projection.
 
 IFC4 (DesignTransferView) exports one file per LoD (`0`, `1.2`, `1.3` and

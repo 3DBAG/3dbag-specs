@@ -119,20 +119,6 @@
     },
     "nullable": false
   },
-  "b3_dd_id": {
-    "description": {
-      "nl": "Dakdeel ID.",
-      "en": "Dak Deel ID. Roofpart ID."
-    },
-    "semanticType": "identifier",
-    "source": "roofer",
-    "type": "int",
-    "scale": {
-      "nl": "nominaal",
-      "en": "nominal"
-    },
-    "nullable": false
-  },
   "b3_extrusie": {
     "description": {
       "nl": "Geeft aan welke methode is gebruikt om het 3D model te genereren.",
@@ -665,20 +651,6 @@
       "en": "nominal"
     },
     "nullable": true
-  },
-  "b3_pand_deel_id": {
-    "description": {
-      "nl": "Panddeel ID. Een pand kan meerdere delen hebben wanneer het is opgedeeld vanwege ondergrondse delen.",
-      "en": "Buildingpart ID. A building can have multiple parts when it was cut into parts because of underground parts."
-    },
-    "semanticType": "identifier",
-    "source": "roofer",
-    "type": "int",
-    "scale": {
-      "nl": "nominaal",
-      "en": "nominal"
-    },
-    "nullable": false
   },
   "b3_puntdichtheid_ahn3": {
     "description": {
@@ -1265,29 +1237,6 @@
     },
     "valueFormat": "NL.IMBAG.Pand.<16 digits>",
     "nullable": false
-  },
-  "labels": {
-    "description": {
-      "nl": "Pand-oppervlaksemantiek. Alleen beschikbaar in de GPKG 3D lagen. Dit is een array van integers, waarbij een integer verwijst naar een oppervlaktype (0: `GroundSurface`, 1: `RoofSurface`, 2: `OuterWallSurface`, 3: `InnerWallSurface`). Als een oppervlak geen semantische waarde heeft, wordt NULL gebruikt. De lengte van de array staat dus gelijk aan het aantal 3D polygonen van de geometrie, en de volgorde van waarden in de array correspondeert met de volgorde van de polygonen.",
-      "en": "Building surface semantics. Only available in the GPKG 3D layers. This is an array of integers, where an integer refers to a surface type (0: `GroundSurface`, 1: `RoofSurface`, 2: `OuterWallSurface`, 3: `InnerWallSurface`). If a surface does not have a semantic value, NULL is used instead. Thus the length of the array equals the number of 3D polygons in the geometry, and the order of values in the array corresponds to the order of polygons."
-    },
-    "semanticType": "list",
-    "source": "tyler-multiformat",
-    "type": "array",
-    "nullable": false,
-    "items": {
-      "description": {
-        "nl": "Een semantisch label voor een oppervlak.",
-        "en": "A semantic label for a surface."
-      },
-      "semanticType": "category",
-      "type": "int",
-      "scale": {
-        "nl": "nominaal",
-        "en": "nominal"
-      },
-      "nullable": false
-    }
   },
   "oorspronkelijkbouwjaar": {
     "description": {
